@@ -16,7 +16,12 @@
             </div>
             <label id="time-control">
                 Time
-                <input id="time" type="range" min="0" max="24000" step="100" value="0" />
+                <div id="time-slider">
+                    <div id="time-track-day" class="time-track"></div>
+                    <div id="time-track-night" class="time-track"></div>
+                    <div id="time-thumb"></div>
+                    <input id="time" type="range" min="0" max="24000" step="100" value="0" />
+                </div>
                 <output id="time-label">06:00</output>
             </label>
         </div>

@@ -84,3 +84,62 @@ body {
     color: #ffd400;
     border-color: #ffd400;
 }
+
+/* Stack the day and night time tracks while sharing one rectangular thumb. */
+#time-slider {
+    position: relative;
+    width: 160px;
+    height: 40px;
+    --time-progress: 0;
+}
+
+/* Draw each half-day track as a white-outlined rectangle. */
+.time-track {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 8px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid #fff;
+}
+
+/* Position the 6:00am to 6:00pm track on top. */
+#time-track-day {
+    top: 4px;
+}
+
+/* Position the 6:00pm to 6:00am track on the bottom. */
+#time-track-night {
+    bottom: 4px;
+}
+
+/* Move the single rectangular thumb along the active half-day track. */
+#time-thumb {
+    position: absolute;
+    top: -1px;
+    left: calc(var(--time-progress) * (100% - 10px));
+    width: 10px;
+    height: 18px;
+    box-sizing: border-box;
+    pointer-events: none;
+    background: #fff;
+    border: 1px solid #fff;
+}
+
+/* Move the thumb to the night track when the time is in the second half of the day. */
+#time-slider[data-active='night'] #time-thumb {
+    top: 23px;
+}
+
+/* Transparent native range input handles dragging, keyboard input, and focus. */
+#time {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    opacity: 0;
+}

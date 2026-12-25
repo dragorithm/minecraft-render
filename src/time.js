@@ -1,5 +1,10 @@
+const TICKS_PER_HALF_DAY = 12000
+const TICKS_PER_DAY = 24000
+const TIME_STEP = 100
+
 const timeSlider = document.getElementById('time')
 const timeLabel = document.getElementById('time-label')
+const timeSliderRoot = document.getElementById('time-slider')
 
 /**
  * Convert a tick value into a 24-hour time string.
@@ -18,14 +23,54 @@ const formatTime = tick => {
  * Connect the time slider to the page and broadcast tick changes.
  */
 const setupTime = () => {
-    const updateTime = () => {
-        const tick = Number(timeSlider.value)
+    const updateTime = tick => {
+        const isNight = tick >= TICKS_PER_HALF_DAY
+        const progress = (tick - (isNight ? TICKS_PER_HALF_DAY : 0)) / TICKS_PER_HALF_DAY
+
+        timeSlider.value = String(tick)
+        timeSliderRoot.dataset.active = isNight ? 'night' : 'day'
+        timeSliderRoot.style.setProperty('--time-progress', progress)
         timeLabel.textContent = formatTime(tick)
         window.dispatchEvent(new CustomEvent('time-change', { detail: tick }))
     }
 
-    timeSlider.addEventListener('input', updateTime)
-    updateTime()
+    const getTickFromPointer = (event, half) => {
+        const rect = timeSlider.getBoundingClientRect()
+        const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width))
+        const offset = Math.round((ratio * TICKS_PER_HALF_DAY) / TIME_STEP) * TIME_STEP
+        if (half === 0) return Math.min(offset, TICKS_PER_HALF_DAY - TIME_STEP)
+        return TICKS_PER_HALF_DAY + Math.min(offset, TICKS_PER_HALF_DAY)
+    }
+
+    let dragHalf = null
+
+    timeSlider.addEventListener('input', () => updateTime(Number(timeSlider.value)))
+
+    timeSlider.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return
+        event.preventDefault()
+        timeSlider.focus()
+
+        const rect = timeSlider.getBoundingClientRect()
+        dragHalf = event.clientY - rect.top < rect.height / 2 ? 0 : 1
+        timeSlider.setPointerCapture(event.pointerId)
+        updateTime(getTickFromPointer(event, dragHalf))
+    })
+
+    timeSlider.addEventListener('pointermove', event => {
+        if (dragHalf === null) return
+        updateTime(getTickFromPointer(event, dragHalf))
+    })
+
+    const endDrag = event => {
+        if (dragHalf === null) return
+        dragHalf = null
+        if (timeSlider.hasPointerCapture(event.pointerId)) timeSlider.releasePointerCapture(event.pointerId)
+    }
+
+    timeSlider.addEventListener('pointerup', endDrag)
+    timeSlider.addEventListener('pointercancel', endDrag)
+    updateTime(Number(timeSlider.value))
 }
 
 export default setupTime
