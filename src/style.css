@@ -6,6 +6,15 @@ body {
     background: #f5f5f5;
 }
 
+/* Display all overlay text in white with a shadow for readability over the sky. */
+#angles,
+#status,
+#toolbar,
+#toolbar button {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
 /* Fill the viewport with the viewer canvas. */
 #skin-viewer {
     display: block;
@@ -56,8 +65,22 @@ body {
     gap: 8px;
 }
 
-/* Highlight the Read Only button when it is enabled. */
-button[aria-pressed='true'] {
-    background: #333;
-    color: #fff;
+/* Style toolbar buttons with a transparent background and white outline. */
+#toolbar button {
+    padding: 4px 10px;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid #fff;
+}
+
+/* Fill toolbar buttons black while hovered. */
+#toolbar button:hover {
+    background: #000;
+}
+
+/* Highlight toolbar buttons in yellow while pressed or toggled on. */
+#toolbar button:active,
+#toolbar button[aria-pressed='true'] {
+    color: #ffd400;
+    border-color: #ffd400;
 }
