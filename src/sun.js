@@ -2,7 +2,7 @@ import { DirectionalLight } from 'three'
 
 const TICKS_PER_DAY = 24000
 const SUN_DISTANCE = 100
-const SUN_INTENSITY = 1.5
+const SUN_INTENSITY = 3.5
 
 const timeSlider = document.getElementById('time')
 const timeLabel = document.getElementById('time-label')
@@ -39,7 +39,7 @@ const setupSun = (scene = null) => {
 
         if (sunLight) {
             sunLight.position.set(x, y, SUN_DISTANCE)
-            sunLight.intensity = y >= 0 ? SUN_INTENSITY : 0
+            sunLight.intensity = SUN_INTENSITY * Math.max(0, Math.sin(angle))
         }
     }
 

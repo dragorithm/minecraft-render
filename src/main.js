@@ -66,6 +66,7 @@ const updateAngles = () => {
 }
 
 if (renderSkin3D) {
+    renderSkin3D.globalLight.intensity = 0
     renderSkin3D.controls.addEventListener('change', updateAngles)
     updateAngles()
 } else {
