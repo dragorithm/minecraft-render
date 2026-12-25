@@ -1,6 +1,8 @@
 import * as skinview3d from 'skinview3d'
 import skin from '../assets/skin.png'
+import setupSky from './sky.js'
 import setupSun from './sun.js'
+import setupTime from './time.js'
 
 const canvas = document.getElementById('skin-viewer')
 const status = document.getElementById('status')
@@ -74,6 +76,8 @@ if (renderSkin3D) {
 }
 
 setupSun(renderSkin3D?.scene)
+setupSky(renderSkin3D?.scene)
+setupTime()
 
 resetButton.addEventListener('click', () => {
     if (renderSkin3D) {
