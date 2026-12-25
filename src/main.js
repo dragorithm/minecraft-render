@@ -1,5 +1,6 @@
 import * as skinview3d from 'skinview3d'
 import skin from '../assets/skin.png'
+import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import drawSkin from './skin.js'
@@ -10,7 +11,6 @@ import setupTime from './time.js'
 const canvas = document.getElementById('skin-viewer')
 const resetButton = document.getElementById('reset')
 const readOnlyButton = document.getElementById('read-only')
-const angles = document.getElementById('angles')
 
 const canCreateWebGLContext = () => {
     const testCanvas = document.createElement('canvas')
@@ -29,11 +29,7 @@ const renderSkin3D = canCreateWebGLContext()
       })
     : null
 
-const updateAngles = () => {
-    const yaw = (((renderSkin3D.controls.getAzimuthalAngle() * 180) / Math.PI - 90 + 540) % 360) - 180
-    const pitch = ((Math.PI / 2 - renderSkin3D.controls.getPolarAngle()) * 180) / Math.PI
-    angles.textContent = `yaw: ${yaw.toFixed(1)}, pitch: ${pitch.toFixed(1)}`
-}
+const updateAngles = renderSkin3D ? setupAngles(renderSkin3D) : null
 
 const resetCamera = () => {
     renderSkin3D.resetCameraPose()
@@ -47,7 +43,6 @@ if (renderSkin3D) {
     renderSkin3D.globalLight.intensity = 0
     renderSkin3D.playerWrapper.rotation.y = Math.PI / 2
     resetCamera()
-    renderSkin3D.controls.addEventListener('change', updateAngles)
 } else {
     drawSkin()
 }

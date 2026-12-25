@@ -7,7 +7,8 @@
         <link rel="stylesheet" href="./src/style.css" />
     </head>
     <body>
-        <div id="angles">yaw: 0.0, pitch: 0.0</div>
+        <div id="angles">yaw: <span id="yaw" class="angle-value">0.0</span>, pitch: <span id="pitch" class="angle-value">0.0</span></div>
+        <input id="editor" type="text" hidden />
         <button id="download" type="button">Download</button>
         <canvas id="skin-viewer" width="300" height="400"></canvas>
         <div id="toolbar">
