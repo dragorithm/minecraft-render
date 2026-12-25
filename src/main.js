@@ -5,8 +5,9 @@ const canvas = document.getElementById('skin-viewer')
 const status = document.getElementById('status')
 const resetButton = document.getElementById('reset')
 const readOnlyButton = document.getElementById('read-only')
+const angles = document.getElementById('angles')
 
-const supportsWebGL = () => {
+const canCreateWebGLContext = () => {
     const testCanvas = document.createElement('canvas')
     return testCanvas.getContext('webgl2') !== null || testCanvas.getContext('webgl') !== null
 }
@@ -47,7 +48,7 @@ const drawPreview = () => {
     image.src = skin
 }
 
-const viewer = supportsWebGL()
+const renderSkin3D = canCreateWebGLContext()
     ? new skinview3d.SkinViewer({
           canvas,
           width: 300,
@@ -57,15 +58,29 @@ const viewer = supportsWebGL()
       })
     : null
 
-if (!viewer) drawPreview()
+const updateAngles = () => {
+    const yaw = (renderSkin3D.controls.getAzimuthalAngle() * 180) / Math.PI
+    const pitch = ((Math.PI / 2 - renderSkin3D.controls.getPolarAngle()) * 180) / Math.PI
+    angles.textContent = `yaw: ${yaw.toFixed(1)}, pitch: ${pitch.toFixed(1)}`
+}
+
+if (renderSkin3D) {
+    renderSkin3D.controls.addEventListener('change', updateAngles)
+    updateAngles()
+} else {
+    drawPreview()
+}
 
 resetButton.addEventListener('click', () => {
-    if (viewer) viewer.resetCameraPose()
-    else drawPreview()
+    if (renderSkin3D) {
+        renderSkin3D.resetCameraPose()
+        renderSkin3D.controls.update()
+        updateAngles()
+    } else drawPreview()
 })
 
 readOnlyButton.addEventListener('click', () => {
     const readOnly = readOnlyButton.getAttribute('aria-pressed') !== 'true'
     readOnlyButton.setAttribute('aria-pressed', String(readOnly))
-    if (viewer) viewer.controls.enabled = !readOnly
+    if (renderSkin3D) renderSkin3D.controls.enabled = !readOnly
 })
