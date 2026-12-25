@@ -3,6 +3,7 @@ import skin from '../assets/skin.png'
 import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
+import setupRotation from './rotation.js'
 import drawSkin from './skin.js'
 import setupSky from './sky.js'
 import setupSun from './sun.js'
@@ -41,7 +42,6 @@ const resetCamera = () => {
 
 if (renderSkin3D) {
     renderSkin3D.globalLight.intensity = 0
-    renderSkin3D.playerWrapper.rotation.y = Math.PI / 2
     resetCamera()
 } else {
     drawSkin()
@@ -52,6 +52,7 @@ setupSky(renderSkin3D?.scene)
 setupFloor(renderSkin3D?.scene)
 setupTime()
 setupDownload()
+const resetRotation = setupRotation(renderSkin3D)
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {
@@ -63,6 +64,7 @@ window.addEventListener('resize', () => {
 })
 
 resetButton.addEventListener('click', () => {
+    resetRotation()
     if (renderSkin3D) {
         resetCamera()
     } else drawSkin()
