@@ -14,7 +14,8 @@
         "check:licenses": "node scripts/index.js --check-licenses",
         "check:link": "lychee --no-progress .",
         "check": "pnpm format:check && pnpm spellcheck && pnpm check:licenses && pnpm check:link",
-        "test": "node --test"
+        "test": "node --test",
+        "physics:report": "node scripts/physics-report.js"
     },
     "devDependencies": {
         "@cspell/dict-en-gb": "^5.0.41",
