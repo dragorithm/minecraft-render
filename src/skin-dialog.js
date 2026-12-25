@@ -1,10 +1,13 @@
+import skinRequest from './skin-request.js'
+
 const dialog = document.getElementById('skin-dialog')
 const openButton = document.getElementById('skin-button')
 const localFileButton = document.getElementById('skin-local-file')
 const fileInput = document.getElementById('skin-file')
 const urlInput = document.getElementById('skin-url')
-const cancelButton = document.getElementById('skin-cancel')
 const doneButton = document.getElementById('skin-done')
+const playerInput = document.getElementById('skin-player')
+const parseButton = document.getElementById('skin-parse')
 const errorMessage = document.getElementById('skin-error')
 
 let previousFocus = null
@@ -48,9 +51,7 @@ const setupSkinDialog = onSkinFile => {
 
         clearError()
         try {
-            const response = await fetch(url)
-            if (!response.ok) throw new Error(`Skin request failed: ${response.status}`)
-            await applyBlob(await response.blob())
+            await applyBlob(await skinRequest.fetchSkin(url))
             urlInput.value = ''
             closeDialog()
         } catch (error) {
@@ -82,6 +83,20 @@ const setupSkinDialog = onSkinFile => {
         }
     })
 
+    parseButton.addEventListener('click', async () => {
+        const username = playerInput.value.trim()
+        if (username === '') return
+
+        clearError()
+        try {
+            urlInput.value = await skinRequest.getPlayerSkin(username)
+        } catch (error) {
+            showError(error)
+        }
+    })
+
+    playerInput.addEventListener('input', clearError)
+
     doneButton.addEventListener('click', loadFromUrl)
 
     urlInput.addEventListener('input', clearError)
@@ -91,8 +106,6 @@ const setupSkinDialog = onSkinFile => {
         event.preventDefault()
         doneButton.click()
     })
-
-    cancelButton.addEventListener('click', closeDialog)
 
     dialog.addEventListener('cancel', event => {
         event.preventDefault()

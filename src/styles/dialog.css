@@ -30,9 +30,11 @@
     width: 100%;
 }
 
-/* Style the placeholder skin URL input. */
+/* Style the player ID and skin URL inputs. */
+#skin-player,
 #skin-url {
     width: 100%;
+    min-width: 0;
     padding: var(--ui-space-sm) 0.75rem;
     box-sizing: border-box;
     font-family: inherit;
@@ -44,7 +46,8 @@
     outline: none;
 }
 
-/* Show placeholder text clearly in the URL input. */
+/* Show placeholder text clearly in the dialog inputs. */
+#skin-player::placeholder,
 #skin-url::placeholder {
     color: rgba(255, 255, 255, 0.7);
 }
@@ -55,7 +58,7 @@
     gap: var(--ui-space-sm);
 }
 
-/* Share the dialog action row width between Cancel and Done. */
+/* Share the dialog action row width between Parse and Done. */
 #skin-dialog-actions button {
     flex: 1;
 }
