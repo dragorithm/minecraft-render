@@ -4,11 +4,24 @@ const localFileButton = document.getElementById('skin-local-file')
 const fileInput = document.getElementById('skin-file')
 const urlInput = document.getElementById('skin-url')
 const cancelButton = document.getElementById('skin-cancel')
+const doneButton = document.getElementById('skin-done')
+const errorMessage = document.getElementById('skin-error')
 
 let previousFocus = null
 
+const clearError = () => {
+    errorMessage.textContent = ''
+    errorMessage.hidden = true
+}
+
+const showError = error => {
+    errorMessage.textContent = error instanceof Error ? error.message : 'Skin request failed'
+    errorMessage.hidden = false
+}
+
 const closeDialog = () => {
     if (!dialog.open) return
+    clearError()
     dialog.close()
     previousFocus?.focus()
 }
@@ -27,8 +40,27 @@ const readFile = file =>
  * @param {(source: string) => Promise<void>} onSkinFile Apply an uploaded skin source.
  */
 const setupSkinDialog = onSkinFile => {
+    const applyBlob = async blob => onSkinFile(await readFile(blob))
+
+    const loadFromUrl = async () => {
+        const url = urlInput.value.trim()
+        if (url === '') return
+
+        clearError()
+        try {
+            const response = await fetch(url)
+            if (!response.ok) throw new Error(`Skin request failed: ${response.status}`)
+            await applyBlob(await response.blob())
+            urlInput.value = ''
+            closeDialog()
+        } catch (error) {
+            showError(error)
+        }
+    }
+
     openButton.addEventListener('click', () => {
         previousFocus = document.activeElement
+        clearError()
         dialog.showModal()
         localFileButton.focus()
     })
@@ -39,12 +71,25 @@ const setupSkinDialog = onSkinFile => {
         const [file] = fileInput.files ?? []
         if (!file) return
 
+        clearError()
         try {
-            await onSkinFile(await readFile(file))
+            await applyBlob(file)
+            closeDialog()
+        } catch (error) {
+            showError(error)
         } finally {
             fileInput.value = ''
-            closeDialog()
         }
+    })
+
+    doneButton.addEventListener('click', loadFromUrl)
+
+    urlInput.addEventListener('input', clearError)
+
+    urlInput.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return
+        event.preventDefault()
+        doneButton.click()
     })
 
     cancelButton.addEventListener('click', closeDialog)

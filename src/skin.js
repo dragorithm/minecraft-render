@@ -31,7 +31,7 @@ const drawSkin = async () => {
 
     await new Promise((resolve, reject) => {
         image.addEventListener('load', resolve, { once: true })
-        image.addEventListener('error', reject, { once: true })
+        image.addEventListener('error', () => reject(new Error('Failed to load skin image')), { once: true })
         image.src = skinSource
     })
 
