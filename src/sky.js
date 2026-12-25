@@ -20,8 +20,7 @@ const setupSky = (scene = null) => {
         const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const x = Math.cos(angle)
         const y = Math.sin(angle)
-        const z = Math.cos(angle)
-        sky.material.uniforms.sunPosition.value.set(x, y, z).normalize()
+        sky.material.uniforms.sunPosition.value.set(x, y, 0).normalize()
     }
 
     window.addEventListener('time-change', event => updateSky(event.detail))

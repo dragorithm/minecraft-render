@@ -19,9 +19,8 @@ const setupSun = (scene = null) => {
         const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const x = Math.cos(angle) * SUN_DISTANCE
         const y = Math.sin(angle) * SUN_DISTANCE
-        const z = Math.cos(angle) * SUN_DISTANCE
 
-        sunLight.position.set(x, y, z)
+        sunLight.position.set(x, y, 0)
         sunLight.intensity = SUN_INTENSITY * Math.max(0, Math.sin(angle))
     }
 

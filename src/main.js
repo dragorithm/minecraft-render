@@ -28,15 +28,24 @@ const renderSkin3D = canCreateWebGLContext()
     : null
 
 const updateAngles = () => {
-    const yaw = (renderSkin3D.controls.getAzimuthalAngle() * 180) / Math.PI
+    const yaw = (((renderSkin3D.controls.getAzimuthalAngle() * 180) / Math.PI - 90 + 540) % 360) - 180
     const pitch = ((Math.PI / 2 - renderSkin3D.controls.getPolarAngle()) * 180) / Math.PI
     angles.textContent = `yaw: ${yaw.toFixed(1)}, pitch: ${pitch.toFixed(1)}`
 }
 
+const resetCamera = () => {
+    renderSkin3D.resetCameraPose()
+    const distance = renderSkin3D.camera.position.length()
+    renderSkin3D.camera.position.set(distance, 0, 0)
+    renderSkin3D.controls.update()
+    updateAngles()
+}
+
 if (renderSkin3D) {
     renderSkin3D.globalLight.intensity = 0
+    renderSkin3D.playerWrapper.rotation.y = Math.PI / 2
+    resetCamera()
     renderSkin3D.controls.addEventListener('change', updateAngles)
-    updateAngles()
 } else {
     drawSkin()
 }
@@ -57,9 +66,7 @@ window.addEventListener('resize', () => {
 
 resetButton.addEventListener('click', () => {
     if (renderSkin3D) {
-        renderSkin3D.resetCameraPose()
-        renderSkin3D.controls.update()
-        updateAngles()
+        resetCamera()
     } else drawSkin()
 })
 
