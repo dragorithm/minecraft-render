@@ -1,5 +1,6 @@
 import * as skinview3d from 'skinview3d'
 import skin from '../assets/skin.png'
+import setupFloor from './floor.js'
 import setupSky from './sky.js'
 import setupSun from './sun.js'
 import setupTime from './time.js'
@@ -81,6 +82,7 @@ if (renderSkin3D) {
 
 setupSun(renderSkin3D?.scene)
 setupSky(renderSkin3D?.scene)
+setupFloor(renderSkin3D?.scene)
 setupTime()
 
 window.addEventListener('resize', () => {
