@@ -10,7 +10,7 @@ body {
 #angles,
 #status,
 #toolbar,
-#toolbar button {
+button {
     color: #fff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
@@ -40,6 +40,14 @@ body {
     pointer-events: none;
 }
 
+/* Place the download button in the top-right corner. */
+#download {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+}
+
 /* Center the controls over the canvas at the bottom of the page. */
 #toolbar {
     position: fixed;
@@ -65,22 +73,22 @@ body {
     gap: 8px;
 }
 
-/* Style toolbar buttons with a transparent background and white outline. */
-#toolbar button {
+/* Style buttons with a transparent background and white outline. */
+button {
     padding: 4px 10px;
     cursor: pointer;
     background: transparent;
     border: 1px solid #fff;
 }
 
-/* Fill toolbar buttons black while hovered. */
-#toolbar button:hover {
+/* Fill buttons black while hovered. */
+button:hover {
     background: #000;
 }
 
-/* Highlight toolbar buttons in yellow while pressed or toggled on. */
-#toolbar button:active,
-#toolbar button[aria-pressed='true'] {
+/* Highlight buttons in yellow while pressed or toggled on. */
+button:active,
+button[aria-pressed='true'] {
     color: #ffd400;
     border-color: #ffd400;
 }

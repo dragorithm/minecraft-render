@@ -1,5 +1,6 @@
 import * as skinview3d from 'skinview3d'
 import skin from '../assets/skin.png'
+import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import drawSkin from './skin.js'
 import setupSky from './sky.js'
@@ -23,6 +24,7 @@ const renderSkin3D = canCreateWebGLContext()
           height: window.innerHeight,
           skin,
           zoom: 0.4,
+          preserveDrawingBuffer: true,
           enableControls: false,
       })
     : null
@@ -54,6 +56,7 @@ setupSun(renderSkin3D?.scene)
 setupSky(renderSkin3D?.scene)
 setupFloor(renderSkin3D?.scene)
 setupTime()
+setupDownload()
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {
