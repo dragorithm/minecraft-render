@@ -19,9 +19,9 @@
             <label id="time-control">
                 Time
                 <div id="time-slider">
-                    <div id="time-track-day" class="time-track"></div>
-                    <div id="time-track-night" class="time-track"></div>
-                    <div id="time-thumb"></div>
+                    <div id="time-track-day" class="slider-track"></div>
+                    <div id="time-track-night" class="slider-track"></div>
+                    <div id="time-thumb" class="slider-thumb"></div>
                     <input id="time" type="range" min="0" max="24000" step="100" value="0" />
                 </div>
                 <output id="time-label">06:00</output>
@@ -29,7 +29,11 @@
         </div>
         <label id="rotation-control">
             Rotation
-            <input id="rotation" type="range" min="0" max="360" step="1" value="0" />
+            <div id="rotation-slider">
+                <div class="slider-track"></div>
+                <div id="rotation-thumb" class="slider-thumb"></div>
+                <input id="rotation" type="range" min="0" max="360" step="1" value="0" />
+            </div>
             <output id="rotation-label">0°</output>
         </label>
         <p id="status" role="status" hidden></p>

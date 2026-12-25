@@ -81,7 +81,7 @@ const setupTime = () => {
 
         timeSlider.value = String(tick)
         timeSliderRoot.dataset.active = half === 1 ? 'night' : 'day'
-        timeSliderRoot.style.setProperty('--time-progress', progress)
+        timeSliderRoot.style.setProperty('--slider-progress', progress)
         timeLabel.textContent = formatTime(tick)
         window.dispatchEvent(new CustomEvent('time-change', { detail: tick }))
     }
@@ -96,7 +96,9 @@ const setupTime = () => {
 
     let dragHalf = null
 
-    timeSlider.addEventListener('input', () => updateTime(Number(timeSlider.value)))
+    timeSlider.addEventListener('input', () => {
+        if (dragHalf === null) updateTime(Number(timeSlider.value))
+    })
 
     timeSlider.addEventListener('pointerdown', event => {
         if (event.button !== 0) return
@@ -111,6 +113,7 @@ const setupTime = () => {
 
     timeSlider.addEventListener('pointermove', event => {
         if (dragHalf === null) return
+        event.preventDefault()
         updateTime(getTickFromPointer(event, dragHalf), dragHalf)
     })
 

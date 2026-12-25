@@ -3,5 +3,5 @@
     "language": "en-GB",
     "import": ["@cspell/dict-en-gb/cspell-ext.json"],
     "ignorePaths": ["node_modules/**", "pnpm-lock.yaml", "LICENSE"],
-    "words": ["Dimred", "lycheeverse", "skinview", "smol", "vite"]
+    "words": ["Dimred", "lycheeverse", "skinview", "smol", "vite", "nums"]
 }
