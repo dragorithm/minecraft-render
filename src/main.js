@@ -3,6 +3,8 @@ import skin from '../assets/skin.png'
 
 const canvas = document.getElementById('skin-viewer')
 const status = document.getElementById('status')
+const resetButton = document.getElementById('reset')
+const readOnlyButton = document.getElementById('read-only')
 
 const supportsWebGL = () => {
     const testCanvas = document.createElement('canvas')
@@ -51,7 +53,19 @@ const viewer = supportsWebGL()
           width: 300,
           height: 400,
           skin,
+          enableControls: false,
       })
     : null
 
 if (!viewer) drawPreview()
+
+resetButton.addEventListener('click', () => {
+    if (viewer) viewer.resetCameraPose()
+    else drawPreview()
+})
+
+readOnlyButton.addEventListener('click', () => {
+    const readOnly = readOnlyButton.getAttribute('aria-pressed') !== 'true'
+    readOnlyButton.setAttribute('aria-pressed', String(readOnly))
+    if (viewer) viewer.controls.enabled = !readOnly
+})
