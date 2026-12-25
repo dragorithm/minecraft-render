@@ -2,7 +2,7 @@ import { DirectionalLight } from 'three'
 
 const TICKS_PER_DAY = 24000
 const SUN_DISTANCE = 100
-const SUN_INTENSITY = 3.5
+export const SUN_INTENSITY = 3.5
 
 /**
  * Add the sun light to the scene and keep it in sync with the time slider.
