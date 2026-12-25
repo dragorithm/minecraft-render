@@ -1,0 +1,22 @@
+{
+    "name": "minecraft-render",
+    "private": true,
+    "type": "module",
+    "license": "Apache-2.0",
+    "packageManager": "pnpm@12.6.0",
+    "scripts": {
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "spellcheck": "cspell --no-progress --gitignore '**/*' '.github/**/*.yml'",
+        "check:licenses": "node scripts/index.js --check-licenses",
+        "check:link": "lychee --no-progress .",
+        "check": "pnpm format:check && pnpm spellcheck && pnpm check:licenses && pnpm check:link",
+        "test": "node --test"
+    },
+    "devDependencies": {
+        "@cspell/dict-en-gb": "^5.0.41",
+        "cspell": "^10.7.0",
+        "prettier": "^3.10.3",
+        "smol-toml": "^1.9.1"
+    }
+}
