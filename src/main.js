@@ -1,5 +1,6 @@
 import * as skinview3d from 'skinview3d'
 import skin from '../assets/skin.png'
+import setupSun from './sun.js'
 
 const canvas = document.getElementById('skin-viewer')
 const status = document.getElementById('status')
@@ -70,6 +71,8 @@ if (renderSkin3D) {
 } else {
     drawPreview()
 }
+
+setupSun(renderSkin3D?.scene)
 
 resetButton.addEventListener('click', () => {
     if (renderSkin3D) {

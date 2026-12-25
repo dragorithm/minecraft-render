@@ -25,6 +25,12 @@
                 gap: 8px;
             }
 
+            #time-control {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
             button[aria-pressed='true'] {
                 background: #333;
                 color: #fff;
@@ -38,6 +44,11 @@
             <button id="reset" type="button">Reset</button>
             <button id="read-only" type="button" aria-pressed="true">Read Only</button>
         </div>
+        <label id="time-control">
+            Time
+            <input id="time" type="range" min="0" max="24000" step="100" value="0" />
+            <output id="time-label">06:00</output>
+        </label>
         <p id="status" role="status" hidden></p>
         <script type="module" src="./src/main.js"></script>
     </body>
