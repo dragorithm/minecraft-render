@@ -16,11 +16,14 @@ const canCreateWebGLContext = () => {
 }
 
 const drawPreview = () => {
+    canvas.width = window.innerWidth
+    canvas.height = window.innerHeight
+
     const context = canvas.getContext('2d')
     const image = new Image()
 
     image.addEventListener('load', () => {
-        const scale = 10
+        const scale = Math.max(1, Math.floor(Math.min(canvas.width / 20, canvas.height / 40)))
         const offsetX = (canvas.width - 16 * scale) / 2
         const offsetY = (canvas.height - 32 * scale) / 2
         const parts = [
@@ -54,9 +57,10 @@ const drawPreview = () => {
 const renderSkin3D = canCreateWebGLContext()
     ? new skinview3d.SkinViewer({
           canvas,
-          width: 300,
-          height: 400,
+          width: window.innerWidth,
+          height: window.innerHeight,
           skin,
+          zoom: 0.4,
           enableControls: false,
       })
     : null
@@ -78,6 +82,15 @@ if (renderSkin3D) {
 setupSun(renderSkin3D?.scene)
 setupSky(renderSkin3D?.scene)
 setupTime()
+
+window.addEventListener('resize', () => {
+    if (renderSkin3D) {
+        renderSkin3D.width = window.innerWidth
+        renderSkin3D.height = window.innerHeight
+    } else {
+        drawPreview()
+    }
+})
 
 resetButton.addEventListener('click', () => {
     if (renderSkin3D) {
