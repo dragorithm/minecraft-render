@@ -1,5 +1,4 @@
 import * as skinview3d from 'skinview3d'
-import skin from '../assets/skin.png'
 import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
@@ -24,7 +23,6 @@ const renderSkin3D = canCreateWebGLContext()
           canvas,
           width: window.innerWidth,
           height: window.innerHeight,
-          skin,
           zoom: 0.4,
           preserveDrawingBuffer: true,
           enableControls: false,

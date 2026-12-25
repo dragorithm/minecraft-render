@@ -1,9 +1,7 @@
-import defaultSkin from '../assets/skin.png'
-
 const canvas = document.getElementById('skin-viewer')
 const status = document.getElementById('status')
 
-let skinSource = defaultSkin
+let skinSource = null
 
 /**
  * Replace the skin used by the 2D fallback renderer.
@@ -22,6 +20,13 @@ const drawSkin = async () => {
     canvas.height = window.innerHeight
 
     const context = canvas.getContext('2d')
+    if (skinSource === null) {
+        context.clearRect(0, 0, canvas.width, canvas.height)
+        status.textContent = 'WebGL is unavailable. Load a skin with the Skin button.'
+        status.hidden = false
+        return
+    }
+
     const image = new Image()
 
     await new Promise((resolve, reject) => {
