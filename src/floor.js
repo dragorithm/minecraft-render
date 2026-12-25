@@ -7,6 +7,7 @@ const BLOCK_SIZE = 16
 const SKY_BOUNCE_COLOR = 0xbfe3ff
 const GROUND_BOUNCE_COLOR = 0x4f8f3f
 const BOUNCE_INTENSITY = 1
+const FLOOR_COLOR = 0x555555
 
 /**
  * Add a grass floor and its ground bounce light below the player.
@@ -23,7 +24,7 @@ const setupFloor = (scene = null) => {
     texture.magFilter = NearestFilter
     texture.minFilter = NearestFilter
 
-    const floor = new Mesh(new PlaneGeometry(FLOOR_SIZE, FLOOR_SIZE), new MeshStandardMaterial({ map: texture }))
+    const floor = new Mesh(new PlaneGeometry(FLOOR_SIZE, FLOOR_SIZE), new MeshStandardMaterial({ map: texture, color: FLOOR_COLOR }))
     floor.rotation.x = -Math.PI / 2
     floor.position.y = FLOOR_Y
     scene.add(floor)
