@@ -1,6 +1,6 @@
 [English (UK) README](README.md)
 
-# Development dependencies
+# Dependencies
 
 The project requires all dependencies to comply with free and open-source software (FOSS) principles.
 
@@ -10,16 +10,30 @@ Run `pnpm check:licenses` to check dependency licences against the [free-license
 
 ## Categories
 
+### Runtime dependencies
+
+- [skinview3d](#skinview3d)
+- [three](#three)
+
 ### Development tools
 
-- [Development dependencies](#development-dependencies)
-    - [Licence checks](#licence-checks)
-    - [Categories](#categories)
-        - [Development tools](#development-tools)
-    - [prettier](#prettier)
-    - [cspell](#cspell)
-    - [@cspell/dict-en-gb](#cspelldict-en-gb)
-    - [smol-toml](#smol-toml)
+- [vite](#vite)
+- [prettier](#prettier)
+- [cspell](#cspell)
+- [@cspell/dict-en-gb](#cspelldict-en-gb)
+- [smol-toml](#smol-toml)
+
+## skinview3d
+
+Three.js-powered Minecraft skin viewer used to render the character and provide camera controls.
+
+## three
+
+JavaScript 3D library used for the scene, lighting, sky, textures, and floor.
+
+## vite
+
+Front-end development server and production bundler.
 
 ## prettier
 
