@@ -44,12 +44,15 @@ button,
     pointer-events: none;
 }
 
-/* Place the download button in the top-right corner. */
-#download {
+/* Stack the download and skin buttons in the top-right corner. */
+#top-actions {
     position: fixed;
     top: var(--ui-edge);
     right: var(--ui-edge);
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-sm);
 }
 
 /* Center the controls over the canvas at the bottom of the page. */

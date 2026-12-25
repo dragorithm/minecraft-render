@@ -1,7 +1,7 @@
 # Physical reference model
 
-This document describes the offline reference model in `src/physics/` for the simplified sun, grass, and character lighting scene.
-It is deliberately CPU-based and not connected to the real-time Three.js renderer.
+This document describes the offline reference model in `src/physics/` for the simplified sun, grass, and character lighting scene. It is
+deliberately CPU-based and not connected to the real-time Three.js renderer.
 
 ## Scope
 
@@ -11,10 +11,9 @@ The scene is reduced to:
 - an infinite horizontal grass plane with Lambertian diffuse reflection;
 - the character approximated by boxes standing on the grass.
 
-The model ignores sky scattering, specular reflection, grass blade geometry, spectral wavelengths beyond RGB, atmosphere, and humidity.
-It also ignores real-time performance.
-Sky ambient lighting is intentionally not part of this first reference pass.
-The goal is to isolate direct sun lighting and diffuse grass bounce.
+The model ignores sky scattering, specular reflection, grass blade geometry, spectral wavelengths beyond RGB, atmosphere, and humidity. It
+also ignores real-time performance. Sky ambient lighting is intentionally not part of this first reference pass. The goal is to isolate
+direct sun lighting and diffuse grass bounce.
 
 ## Units and definitions
 
@@ -56,13 +55,12 @@ L_o(x, \omega_o) &= L_e(x, \omega_o) \\
 \end{aligned}
 $$
 
-The reference model has $L_e = 0$.
-Direct sun light is evaluated analytically; indirect light is evaluated by Monte Carlo path tracing.
+The reference model has $L_e = 0$. Direct sun light is evaluated analytically; indirect light is evaluated by Monte Carlo path tracing.
 
 ### Albedo
 
-Albedo is measured from the bundled PNG textures rather than copied from the display material colour.
-Every texel is converted from sRGB to linear RGB and averaged with alpha weighting.
+Albedo is measured from the bundled PNG textures rather than copied from the display material colour. Every texel is converted from sRGB to
+linear RGB and averaged with alpha weighting.
 
 Measured linear RGB albedo for the current assets:
 
@@ -71,10 +69,9 @@ Measured linear RGB albedo for the current assets:
 | `assets/grass_top.png` | 0.039322 | 0.799257 | 0.017535 |
 | `assets/skin.png`      | 0.331667 | 0.174900 | 0.141232 |
 
-The grass texture is physically very saturated: green reflectance is about $0.80$, while red and blue are below $0.04$.
-This is much greener than ordinary grass and is the main reason the reference model produces strong green colour spill.
-The viewer's `FLOOR_COLOR = 0x555555` in `src/floor.js` is a display tint, not a measured physical albedo.
-It is not used by the reference model.
+The grass texture is physically very saturated: green reflectance is about $0.80$, while red and blue are below $0.04$. This is much greener
+than ordinary grass and is the main reason the reference model produces strong green colour spill. The viewer's `FLOOR_COLOR = 0x555555` in
+`src/floor.js` is a display tint, not a measured physical albedo. It is not used by the reference model.
 
 ### Diffuse reflection and indirect lighting
 
@@ -94,8 +91,8 @@ $$
 L_{\mathrm{grass}} = \frac{\rho_{\mathrm{grass}}}{\pi}E_{\mathrm{grass}}
 $$
 
-For an unoccluded vertical surface above the infinite grass plane, only half of the cosine-weighted hemisphere sees the ground.
-The analytic indirect irradiance is:
+For an unoccluded vertical surface above the infinite grass plane, only half of the cosine-weighted hemisphere sees the ground. The analytic
+indirect irradiance is:
 
 $$
 E_{\mathrm{indirect}} = \frac{\pi}{2}L_{\mathrm{grass}}
@@ -114,13 +111,11 @@ This analytic result is used as a validation baseline for the Monte Carlo solver
 1. Shoot cosine-weighted hemisphere rays from each character probe.
 2.
 
-Intersect with the character boxes and the infinite grass plane. 3.
-At every hit, evaluate visible direct sun lighting. 4.
-Continue tracing diffuse bounces with the surface albedo as the path weight. 5.
-Average many paths with a deterministic random generator.
+Intersect with the character boxes and the infinite grass plane. 3. At every hit, evaluate visible direct sun lighting. 4. Continue tracing
+diffuse bounces with the surface albedo as the path weight. 5. Average many paths with a deterministic random generator.
 
-The default report uses `4096` samples per probe and up to `3` indirect bounce steps.
-The run is deterministic for a fixed seed but still noisy; tests use a separate higher sample count for the analytic comparison.
+The default report uses `4096` samples per probe and up to `3` indirect bounce steps. The run is deterministic for a fixed seed but still
+noisy; tests use a separate higher sample count for the analytic comparison.
 
 The character is represented by boxes matching the viewer proportions:
 
@@ -146,10 +141,9 @@ Example values from a `4096`-sample run:
 | 09:00 |                707.11 | (8.85, 179.90, 3.95)  | (11.74, 238.35, 5.21) | (8.07, 165.48, 3.59)    |
 | 12:00 |               1000.00 | (12.52, 254.41, 5.58) | (20.04, 406.87, 8.89) | (19.04, 389.80, 8.48)   |
 
-At noon the vertical character faces receive no direct sun because the sun is overhead.
-The grass still supplies strong indirect irradiance on the back, sides, and legs.
-The green channel dominates the red and blue channels by more than an order of magnitude, which is the physical green spill.
-At night the reference model has no sun and no sky ambient source, so all values are zero.
+At noon the vertical character faces receive no direct sun because the sun is overhead. The grass still supplies strong indirect irradiance
+on the back, sides, and legs. The green channel dominates the red and blue channels by more than an order of magnitude, which is the
+physical green spill. At night the reference model has no sun and no sky ambient source, so all values are zero.
 
 ## Validation and tests
 

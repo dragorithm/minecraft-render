@@ -1,0 +1,61 @@
+/* Center the skin upload dialog over the page. */
+#skin-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(20rem, calc(100vw - 2rem));
+    margin: auto;
+    padding: 1rem;
+    box-sizing: border-box;
+    font-size: var(--ui-font-md);
+    color: var(--ui-color);
+    text-shadow: var(--ui-text-shadow);
+    background: var(--ui-editor-background);
+    border: var(--ui-border);
+}
+
+/* Lay out the skin dialog rows vertically. */
+#skin-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-sm);
+}
+
+/* Dim the page behind the modal dialog. */
+#skin-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* Make the local file button fill the first row. */
+#skin-local-file {
+    width: 100%;
+}
+
+/* Style the placeholder skin URL input. */
+#skin-url {
+    width: 100%;
+    padding: var(--ui-space-sm) 0.75rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: var(--ui-font-sm);
+    color: var(--ui-color);
+    text-shadow: none;
+    background: rgba(0, 0, 0, 0.35);
+    border: var(--ui-border);
+    outline: none;
+}
+
+/* Show placeholder text clearly in the URL input. */
+#skin-url::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Lay out Cancel and Done buttons side by side. */
+#skin-dialog-actions {
+    display: flex;
+    gap: var(--ui-space-sm);
+}
+
+/* Share the dialog action row width between Cancel and Done. */
+#skin-dialog-actions button {
+    flex: 1;
+}

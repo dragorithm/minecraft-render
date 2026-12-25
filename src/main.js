@@ -4,7 +4,8 @@ import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import setupRotation from './rotation.js'
-import drawSkin from './skin.js'
+import drawSkin, { setSkinSource } from './skin.js'
+import setupSkinDialog from './skin-dialog.js'
 import setupSky from './sky.js'
 import setupSun from './sun.js'
 import setupTime from './time.js'
@@ -53,6 +54,17 @@ setupFloor(renderSkin3D?.scene)
 setupTime()
 setupDownload()
 const resetRotation = setupRotation(renderSkin3D)
+
+const applySkin = async source => {
+    if (renderSkin3D) {
+        await renderSkin3D.loadSkin(source)
+    } else {
+        setSkinSource(source)
+        await drawSkin()
+    }
+}
+
+setupSkinDialog(applySkin)
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {

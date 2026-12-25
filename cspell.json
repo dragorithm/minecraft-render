@@ -1,26 +1,33 @@
 {
     "version": "0.2",
     "language": "en-GB",
-    "import": ["@cspell/dict-en-gb/cspell-ext.json"],
-    "ignorePaths": ["node_modules/**", "pnpm-lock.yaml", "LICENSE"],
+    "import": [
+        "@cspell/dict-en-gb/cspell-ext.json"
+    ],
+    "ignorePaths": [
+        "node_modules/**",
+        "pnpm-lock.yaml",
+        "LICENSE"
+    ],
     "words": [
-        "Dimred",
-        "lycheeverse",
-        "skinview",
-        "smol",
-        "vite",
-        "nums",
         "bitangent",
         "brdf",
+        "dialog",
+        "Dimred",
         "idat",
         "iend",
         "ihdr",
         "lambertian",
+        "lycheeverse",
+        "mathbf",
+        "mathrm",
+        "nums",
         "paeth",
         "plte",
+        "skinview",
+        "smol",
         "texel",
         "unoccluded",
-        "mathbf",
-        "mathrm"
+        "vite"
     ]
 }
