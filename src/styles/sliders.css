@@ -1,0 +1,83 @@
+/* Draw all slider tracks as white-outlined rectangles. */
+.slider-track {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: var(--slider-track-height);
+    box-sizing: border-box;
+    background: transparent;
+    border: var(--ui-border);
+}
+
+/* Draw all slider thumbs as white rectangles positioned by progress. */
+.slider-thumb {
+    position: absolute;
+    left: calc(var(--slider-progress) * (100% - var(--slider-thumb-width)));
+    width: var(--slider-thumb-width);
+    height: var(--slider-thumb-height);
+    box-sizing: border-box;
+    pointer-events: none;
+    background: var(--ui-color);
+    border: var(--ui-border);
+}
+
+/* Stack the day and night tracks while sharing one rectangular thumb. */
+#time-slider {
+    --slider-progress: 0;
+    --time-track-inset: var(--ui-space-xs);
+    --time-track-gap: 1.5rem;
+    position: relative;
+    width: 13.75rem;
+    height: calc(var(--time-track-inset) * 2 + var(--slider-track-height) * 2 + var(--time-track-gap));
+}
+
+/* Position the 6:00am to 6:00pm track on top. */
+#time-track-day {
+    top: var(--time-track-inset);
+}
+
+/* Position the 6:00pm to 6:00am track on the bottom. */
+#time-track-night {
+    bottom: var(--time-track-inset);
+}
+
+/* Move the time thumb along the active half-day track. */
+#time-thumb {
+    top: calc(var(--time-track-inset) + (var(--slider-track-height) - var(--slider-thumb-height)) / 2);
+}
+
+/* Move the time thumb to the night track when the time is in the second half of the day. */
+#time-slider[data-active='night'] #time-thumb {
+    top: calc(100% - var(--time-track-inset) - var(--slider-track-height) + (var(--slider-track-height) - var(--slider-thumb-height)) / 2);
+}
+
+/* Lay out the rotation slider track and thumb. */
+#rotation-slider {
+    --slider-progress: 0;
+    position: relative;
+    width: 8rem;
+    height: var(--slider-thumb-height);
+}
+
+/* Center the rotation track vertically. */
+#rotation-slider .slider-track {
+    top: calc((100% - var(--slider-track-height)) / 2);
+}
+
+/* Align the rotation thumb with the track. */
+#rotation-slider .slider-thumb {
+    top: 0;
+}
+
+/* Transparent native range inputs handle dragging, keyboard input, and focus. */
+#time,
+#rotation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+    appearance: none;
+    opacity: 0;
+}

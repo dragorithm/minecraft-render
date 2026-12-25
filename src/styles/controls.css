@@ -1,0 +1,59 @@
+/* Make the angle numbers clickable while the surrounding label stays passive. */
+.angle-value {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* Show that the editable readouts can be clicked. */
+#time-label,
+#rotation-label {
+    cursor: pointer;
+}
+
+/* Style buttons with a transparent background and white outline. */
+button {
+    padding: var(--ui-edge) 1rem;
+    font-family: inherit;
+    font-size: var(--ui-font-sm);
+    cursor: pointer;
+    background: transparent;
+    border: var(--ui-border);
+}
+
+/* Fill buttons black while hovered. */
+button:hover {
+    background: var(--ui-color-hover);
+}
+
+/* Highlight buttons in yellow while pressed or toggled on. */
+button:active,
+button[aria-pressed='true'] {
+    color: var(--ui-color-active);
+    border-color: var(--ui-color-active);
+}
+
+/* Center the shared editor input over the page. */
+#editor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: min(17.5rem, calc(100vw - 2rem));
+    padding: var(--ui-space-sm) 0.875rem;
+    box-sizing: border-box;
+    font-family: monospace;
+    font-size: var(--ui-font-md);
+    color: var(--ui-color);
+    text-align: center;
+    background: var(--ui-editor-background);
+    border: var(--ui-border);
+    outline: none;
+    transform: translate(-50%, -50%);
+}
+
+/* Keep the rotation readout width stable so changing digits do not shift the slider. */
+#rotation-label {
+    width: 3em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}

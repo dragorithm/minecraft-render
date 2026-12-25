@@ -1,0 +1,91 @@
+/* Remove default page spacing and prevent scrolling around the full-screen canvas. */
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    background: var(--ui-background);
+}
+
+/* Fill the viewport with the viewer canvas. */
+#skin-viewer {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Display all overlay text in white with a shadow for readability over the sky. */
+#angles,
+#status,
+#toolbar,
+#rotation-control,
+button,
+#editor {
+    color: var(--ui-color);
+    text-shadow: var(--ui-text-shadow);
+}
+
+/* Overlay the current yaw and pitch in the top-left corner without blocking input. */
+#angles {
+    position: fixed;
+    top: var(--ui-edge);
+    left: var(--ui-edge);
+    font-family: monospace;
+    font-size: var(--ui-font-md);
+    pointer-events: none;
+}
+
+/* Overlay the status message below the angles without blocking input. */
+#status {
+    position: fixed;
+    top: 2.375rem;
+    left: var(--ui-edge);
+    margin: 0;
+    font-size: var(--ui-font-sm);
+    pointer-events: none;
+}
+
+/* Place the download button in the top-right corner. */
+#download {
+    position: fixed;
+    top: var(--ui-edge);
+    right: var(--ui-edge);
+    z-index: 1;
+}
+
+/* Center the controls over the canvas at the bottom of the page. */
+#toolbar {
+    position: fixed;
+    bottom: var(--ui-space-md);
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-md);
+    font-size: var(--ui-font-md);
+    transform: translateX(-50%);
+}
+
+/* Lay out the action buttons horizontally. */
+#controls {
+    display: flex;
+    gap: var(--ui-space-sm);
+}
+
+/* Lay out the time slider and its label on one line. */
+#time-control {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-sm);
+}
+
+/* Place the character rotation slider in the bottom-right corner. */
+#rotation-control {
+    position: fixed;
+    right: 1rem;
+    bottom: var(--ui-space-md);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-sm);
+    font-size: var(--ui-font-md);
+}
