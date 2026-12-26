@@ -1,0 +1,18 @@
+/* Lay out the About paragraphs with readable spacing. */
+.dialog-about__content p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Let the repository link wrap on narrow screens. */
+.dialog-about__link {
+    color: var(--ui-color);
+    font-size: var(--ui-font-sm);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Highlight the repository link with the active color on hover. */
+.dialog-about__link:hover {
+    color: var(--ui-color-active);
+}

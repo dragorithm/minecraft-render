@@ -1,6 +1,6 @@
 import skinRequest from './skin-request.js'
 
-const dialog = document.getElementById('skin-dialog')
+const dialog = document.getElementById('dialog-skin')
 const openButton = document.getElementById('skin-button')
 const localFileButton = document.getElementById('skin-local-file')
 const fileInput = document.getElementById('skin-file')

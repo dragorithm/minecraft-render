@@ -3,3 +3,5 @@
 @import './styles/controls.css';
 @import './styles/sliders.css';
 @import './styles/dialog.css';
+@import './styles/dialog-skin.css';
+@import './styles/dialog-about.css';

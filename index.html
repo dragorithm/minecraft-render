@@ -12,6 +12,7 @@
         <div id="top-actions">
             <button id="download" type="button">Download</button>
             <button id="skin-button" type="button">Skin</button>
+            <button id="about-button" type="button">About</button>
         </div>
         <canvas id="skin-viewer" width="300" height="400"></canvas>
         <div id="toolbar">
@@ -39,15 +40,42 @@
             </div>
             <output id="rotation-label">0°</output>
         </label>
-        <dialog id="skin-dialog">
-            <button id="skin-local-file" type="button">Local File</button>
-            <input id="skin-file" type="file" accept="image/png,image/*" hidden />
-            <input id="skin-player" type="text" placeholder="Player ID" />
-            <input id="skin-url" type="text" placeholder="Skin URL" />
-            <p id="skin-error" role="alert" hidden></p>
-            <div id="skin-dialog-actions">
+        <dialog class="dialog dialog--skin" id="dialog-skin">
+            <div class="dialog__body">
+                <button class="dialog-skin__file" id="skin-local-file" type="button">Local File</button>
+                <input id="skin-file" type="file" accept="image/png,image/*" hidden />
+                <input class="dialog-skin__input" id="skin-player" type="text" placeholder="Player ID" />
+                <input class="dialog-skin__input" id="skin-url" type="text" placeholder="Skin URL" />
+                <p class="dialog-skin__error" id="skin-error" role="alert" hidden></p>
+            </div>
+            <div class="dialog__actions dialog__actions--fill" id="dialog-skin-actions">
                 <button id="skin-parse" type="button">Parse</button>
                 <button id="skin-done" type="button">Done</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog--about" id="dialog-about" aria-label="About">
+            <div class="dialog__body dialog-about__content">
+                <p>A photography simulation laboratory built around a distinctive pixel-art aesthetic.</p>
+                <p>
+                    Explore a unique pixel-style photography experience. With the exception of Skin-related assets, the entire website runs
+                    locally on your device, with no reliance on remote servers.
+                </p>
+                <p>
+                    We value privacy, transparency and user freedom. The project supports LibreJS and embraces open-source principles,
+                    keeping the experience open and accessible.
+                </p>
+                <p><strong>Source Code</strong></p>
+                <a
+                    class="dialog-about__link"
+                    href="https://github.com/dragorithm/minecraft-render"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    https://github.com/dragorithm/minecraft-render
+                </a>
+            </div>
+            <div class="dialog__actions dialog__actions--end" id="dialog-about-actions">
+                <button id="about-close" type="button">Close</button>
             </div>
         </dialog>
         <p id="status" role="status" hidden></p>

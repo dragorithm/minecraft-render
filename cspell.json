@@ -1,8 +1,14 @@
 {
     "version": "0.2",
     "language": "en-GB",
-    "import": ["@cspell/dict-en-gb/cspell-ext.json"],
-    "ignorePaths": ["node_modules/**", "pnpm-lock.yaml", "LICENSE"],
+    "import": [
+        "@cspell/dict-en-gb/cspell-ext.json"
+    ],
+    "ignorePaths": [
+        "node_modules/**",
+        "pnpm-lock.yaml",
+        "LICENSE"
+    ],
     "words": [
         "bitangent",
         "brdf",
@@ -10,6 +16,7 @@
         "crafatar",
         "crafthead",
         "dialog",
+        "dialogs",
         "Dimred",
         "idat",
         "iend",

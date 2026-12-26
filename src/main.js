@@ -1,10 +1,11 @@
 import * as skinview3d from 'skinview3d'
+import setupAbout from './dialog-about.js'
 import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import setupRotation from './rotation.js'
 import drawSkin, { setSkinSource } from './skin.js'
-import setupSkinDialog from './skin-dialog.js'
+import setupSkinDialog from './dialog-skin.js'
 import setupSky from './sky.js'
 import setupSun from './sun.js'
 import setupTime from './time.js'
@@ -63,6 +64,7 @@ const applySkin = async source => {
 }
 
 setupSkinDialog(applySkin)
+setupAbout()
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {
