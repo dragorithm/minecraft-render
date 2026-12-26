@@ -1,3 +1,8 @@
+const SKIN_PROVIDERS = [
+    { hostname: 'minotar.net', url: id => `https://minotar.net/skin/${id}` },
+    { hostname: 'crafthead.net', url: id => `https://crafthead.net/skin/${id}` },
+]
+
 /**
  * @namespace
  */
@@ -6,25 +11,24 @@ const skinRequest = {}
 /**
  * Resolve a Minecraft player name to a downloadable skin URL.
  *
+ * PlayerDB is used because the official lookup endpoint sends no CORS headers.
+ *
  * @param {string} username Minecraft player name.
  * @returns {Promise<string>} Skin URL.
  */
 skinRequest.getPlayerSkin = async username => {
-    const path = `/minecraft/profile/lookup/name/${encodeURIComponent(username)}`
-    let response = await fetch(`/api/minecraft${path}`).catch(() => null)
+    const response = await fetch(`https://playerdb.co/api/player/minecraft/${encodeURIComponent(username)}`).catch(() => null)
 
-    if (!response || !(response.headers.get('content-type') ?? '').includes('application/json')) {
-        response = await fetch(`https://api.minecraftservices.com${path}`)
-    }
+    if (!response) throw new Error('Player lookup failed')
 
-    if (!response.ok) throw new Error('Player not found')
+    const result = await response.json().catch(() => null)
+    if (!result?.success) throw new Error('Player not found')
 
-    const { id } = await response.json()
-    return `https://crafatar.com/skins/${id}`
+    return SKIN_PROVIDERS[0].url(result.data.player.raw_id)
 }
 
 /**
- * Fetch a skin image, falling back to mc-heads when crafatar fails.
+ * Fetch a skin image, falling back to the other provider for minotar or crafthead URLs.
  *
  * @param {string} url Skin image URL.
  * @returns {Promise<Blob>} Skin image blob.
@@ -34,17 +38,12 @@ skinRequest.fetchSkin = async url => {
 
     if (!response || !response.ok) {
         const parsed = new URL(url)
-        if (parsed.hostname === 'crafatar.com' && parsed.pathname.startsWith('/skins/')) {
-            const id = parsed.pathname.slice('/skins/'.length)
-            const providers = [
-                `/api/mc-heads/skin/${id}`,
-                `/api/minotar/skin/${id}`,
-                `https://mc-heads.net/skin/${id}`,
-                `https://minotar.net/skin/${id}`,
-            ]
-
-            for (const provider of providers) {
-                const candidate = await fetch(provider).catch(() => null)
+        const failed = SKIN_PROVIDERS.find(provider => provider.hostname === parsed.hostname)
+        if (failed && parsed.pathname.startsWith('/skin/')) {
+            const id = parsed.pathname.slice('/skin/'.length)
+            for (const provider of SKIN_PROVIDERS) {
+                if (provider === failed) continue
+                const candidate = await fetch(provider.url(id)).catch(() => null)
                 if (candidate?.ok) {
                     response = candidate
                     break
