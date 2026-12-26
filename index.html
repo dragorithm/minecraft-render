@@ -8,7 +8,6 @@
     </head>
     <body>
         <div id="angles">yaw: <span id="yaw" class="angle-value">0.0</span>, pitch: <span id="pitch" class="angle-value">0.0</span></div>
-        <input id="editor" type="text" hidden />
         <div id="top-actions">
             <button id="download" type="button">Download</button>
             <button id="skin-button" type="button">Skin</button>
@@ -44,9 +43,9 @@
             <div class="dialog__body">
                 <button class="dialog-skin__file" id="skin-local-file" type="button">Local File</button>
                 <input id="skin-file" type="file" accept="image/png,image/*" hidden />
-                <input class="dialog-skin__input" id="skin-player" type="text" placeholder="Player ID" />
-                <input class="dialog-skin__input" id="skin-url" type="text" placeholder="Skin URL" />
-                <p class="dialog-skin__error" id="skin-error" role="alert" hidden></p>
+                <input class="dialog__input" id="skin-player" type="text" placeholder="Player ID" />
+                <input class="dialog__input" id="skin-url" type="text" placeholder="Skin URL" />
+                <p class="dialog__error" id="skin-error" role="alert" hidden></p>
             </div>
             <div class="dialog__actions dialog__actions--fill" id="dialog-skin-actions">
                 <button id="skin-parse" type="button">Parse</button>
@@ -76,6 +75,17 @@
             </div>
             <div class="dialog__actions dialog__actions--end" id="dialog-about-actions">
                 <button id="about-close" type="button">Close</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog--editor" id="dialog-editor" aria-labelledby="dialog-editor-title">
+            <div class="dialog__body">
+                <label class="dialog-editor__title" id="dialog-editor-title" for="dialog-editor-input"></label>
+                <input class="dialog__input" id="dialog-editor-input" type="text" autocomplete="off" />
+                <p class="dialog__error" id="dialog-editor-error" role="alert" hidden></p>
+            </div>
+            <div class="dialog__actions dialog__actions--fill">
+                <button id="dialog-editor-cancel" type="button">Cancel</button>
+                <button id="dialog-editor-apply" type="button">Apply</button>
             </div>
         </dialog>
         <p id="status" role="status" hidden></p>

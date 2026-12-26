@@ -1,0 +1,9 @@
+/* Keep the editor dialog compact. */
+.dialog--editor {
+    width: min(20rem, calc(100vw - 2rem));
+}
+
+/* Make the editor title act as the input label. */
+.dialog-editor__title {
+    font-weight: 700;
+}

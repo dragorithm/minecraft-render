@@ -1,3 +1,8 @@
+/* Make the About dialog wide enough for prose. */
+.dialog--about {
+    width: min(32rem, calc(100vw - 2rem));
+}
+
 /* Lay out the About paragraphs with readable spacing. */
 .dialog-about__content p {
     margin: 0;

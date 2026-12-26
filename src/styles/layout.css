@@ -18,8 +18,7 @@ body {
 #status,
 #toolbar,
 #rotation-control,
-button,
-#editor {
+button {
     color: var(--ui-color);
     text-shadow: var(--ui-text-shadow);
 }

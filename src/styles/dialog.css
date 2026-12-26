@@ -10,7 +10,7 @@
     font-size: var(--ui-font-md);
     color: var(--ui-color);
     text-shadow: var(--ui-text-shadow);
-    background: var(--ui-editor-background);
+    background: var(--ui-dialog-background);
     border: var(--ui-border);
 }
 
@@ -42,7 +42,7 @@
     gap: var(--ui-space-sm);
 }
 
-/* Share the action row width between the Skin dialog buttons. */
+/* Share the action row width between dialog buttons. */
 .dialog__actions--fill button {
     flex: 1;
 }
@@ -52,12 +52,36 @@
     justify-content: flex-end;
 }
 
-/* Keep the Skin dialog narrow. */
-.dialog--skin {
-    width: min(20rem, calc(100vw - 2rem));
+/* Style text inputs used inside dialogs. */
+.dialog__input {
+    width: 100%;
+    min-width: 0;
+    padding: var(--ui-space-sm) 0.75rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: var(--ui-font-sm);
+    color: var(--ui-color);
+    text-shadow: none;
+    background: rgba(0, 0, 0, 0.35);
+    border: var(--ui-border);
+    outline: none;
 }
 
-/* Make the About dialog wide enough for prose. */
-.dialog--about {
-    width: min(32rem, calc(100vw - 2rem));
+/* Show placeholder text clearly in dialog inputs. */
+.dialog__input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Show a focus ring inside the input so it is not clipped by the scrolling body. */
+.dialog__input:focus-visible {
+    border-color: var(--ui-color-active);
+    outline: 1px solid var(--ui-color-active);
+    outline-offset: -2px;
+}
+
+/* Show validation and request errors inside dialogs. */
+.dialog__error {
+    margin: 0;
+    font-size: var(--ui-font-sm);
+    color: var(--ui-color-error);
 }

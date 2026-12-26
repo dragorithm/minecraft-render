@@ -1,11 +1,11 @@
 import { Spherical } from 'three'
-import openEditor from './editor.js'
+import openEditor from './dialog-editor.js'
 
 const yawValue = document.getElementById('yaw')
 const pitchValue = document.getElementById('pitch')
 
 /**
- * Open the centred editor for one of the raw angle values.
+ * Open the editor dialog for one of the raw angle values.
  *
  * @param {number} value Raw value to prefill.
  * @param {string} label Accessible input label.
@@ -17,10 +17,8 @@ const editAngle = (value, label, apply) => {
         label,
         onCommit: text => {
             const input = text.trim()
-            if (input === '') return
-
             const angle = Number(input)
-            if (!Number.isFinite(angle)) return
+            if (input === '' || !Number.isFinite(angle)) return 'Enter a number'
 
             apply(angle)
         },

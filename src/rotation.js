@@ -1,4 +1,4 @@
-import openEditor from './editor.js'
+import openEditor from './dialog-editor.js'
 
 const DEFAULT_ROTATION = Math.PI / 2
 
@@ -65,10 +65,10 @@ const setupRotation = viewer => {
             label: 'Edit rotation',
             onCommit: text => {
                 const input = text.trim()
-                if (input === '') return
+                if (input === '') return 'Enter a number'
 
                 const entered = Number(input)
-                if (!Number.isFinite(entered)) return
+                if (!Number.isFinite(entered)) return 'Enter a number'
 
                 const degrees = Math.round(((entered % 360) + 360) % 360)
                 updateRotation(degrees)

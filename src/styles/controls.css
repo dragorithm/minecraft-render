@@ -32,25 +32,6 @@ button[aria-pressed='true'] {
     border-color: var(--ui-color-active);
 }
 
-/* Center the shared editor input over the page. */
-#editor {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    z-index: 2;
-    width: min(17.5rem, calc(100vw - 2rem));
-    padding: var(--ui-space-sm) 0.875rem;
-    box-sizing: border-box;
-    font-family: monospace;
-    font-size: var(--ui-font-md);
-    color: var(--ui-color);
-    text-align: center;
-    background: var(--ui-editor-background);
-    border: var(--ui-border);
-    outline: none;
-    transform: translate(-50%, -50%);
-}
-
 /* Keep the rotation readout width stable so changing digits do not shift the slider. */
 #rotation-label {
     width: 3em;

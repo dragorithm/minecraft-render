@@ -1,4 +1,4 @@
-import openEditor from './editor.js'
+import openEditor from './dialog-editor.js'
 
 const TICKS_PER_HALF_DAY = 12000
 const TICKS_PER_DAY = 24000
@@ -135,7 +135,7 @@ const setupTime = () => {
             label: 'Edit time',
             onCommit: value => {
                 const minutes = parseTime(value)
-                if (minutes === null) return
+                if (minutes === null) return 'Enter H:m or minutes'
 
                 const tick = ((minutes - 6 * 60 + MINUTES_PER_DAY) % MINUTES_PER_DAY) * (1000 / 60)
                 updateTime(Math.round(tick))
