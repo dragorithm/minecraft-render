@@ -1,5 +1,5 @@
 import { Color, HemisphereLight, Mesh, MeshStandardMaterial, NearestFilter, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three'
-import { SUN_INTENSITY } from './sun-state.js'
+import { SUN_INTENSITY, sunLightFactor } from './sun-state.js'
 import TICKS_PER_DAY from './time-cycle.js'
 import grassTop from '../assets/grass_top.png'
 
@@ -7,7 +7,13 @@ const FLOOR_SIZE = 1024
 const FLOOR_Y = -16
 const BLOCK_SIZE = 16
 const SKY_BOUNCE_COLOR = 0xbfe3ff
-const SKY_BOUNCE_INTENSITY = 1
+const SUNSET_BOUNCE_COLOR = 0xffcfa3
+const SKY_BOUNCE_DAY = new Color(SKY_BOUNCE_COLOR)
+const SKY_BOUNCE_SUNSET = new Color(SUNSET_BOUNCE_COLOR)
+const DAY_BOUNCE_INTENSITY = 2
+const NIGHT_BOUNCE_INTENSITY = 0.5
+const TWILIGHT_BOUNCE_BOOST = 2.5
+const MAX_TWILIGHT_HEIGHT = 0.35
 const FLOOR_COLOR = 0x555555
 // Linear albedo measured from assets/grass_top.png by the physics reference model.
 const GRASS_ALBEDO = [0.03932197809697427, 0.7992569198102939, 0.017535211157916116]
@@ -44,7 +50,7 @@ const setupFloor = (scene, sun) => {
     floor.position.y = FLOOR_Y
     scene.add(floor)
 
-    const skyLight = new HemisphereLight(SKY_BOUNCE_COLOR, 0x000000, SKY_BOUNCE_INTENSITY)
+    const skyLight = new HemisphereLight(SKY_BOUNCE_DAY, 0x000000, DAY_BOUNCE_INTENSITY)
     scene.add(skyLight)
 
     const bounceLight = new HemisphereLight(0x000000, GRASS_BOUNCE_COLOR, 0)
@@ -52,8 +58,16 @@ const setupFloor = (scene, sun) => {
 
     sun.subscribe(state => {
         const angle = ((state.tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
-        const daylight = Math.max(0, Math.sin(angle))
-        skyLight.intensity = state.enabled ? SKY_BOUNCE_INTENSITY : 0
+        const sunY = Math.sin(angle)
+        // This cosine factor is only the horizontal grass direct-light projection.
+        const daylight = Math.max(0, sunY)
+        const horizon = Math.min(1, Math.max(0, 1 - sunY / MAX_TWILIGHT_HEIGHT))
+        const skyGlow = sunY >= 0 ? 1 : Math.pow(sunLightFactor(sunY), 0.25)
+        const warmth = horizon * Math.min(1, skyGlow * 2)
+        const twilightBoost = 1 + (TWILIGHT_BOUNCE_BOOST - 1) * horizon
+
+        skyLight.color.copy(SKY_BOUNCE_DAY).lerp(SKY_BOUNCE_SUNSET, warmth)
+        skyLight.intensity = state.enabled ? Math.max(NIGHT_BOUNCE_INTENSITY, DAY_BOUNCE_INTENSITY * twilightBoost * skyGlow) : 0
         bounceLight.intensity = state.enabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
     })
 }

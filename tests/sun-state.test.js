@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import SunState from '../src/sun-state.js'
+import SunState, { sunLightFactor } from '../src/sun-state.js'
 
 test('starts enabled at tick zero and calls subscribers immediately', () => {
     const sun = new SunState()
@@ -79,4 +79,14 @@ test('stops notifying unsubscribed effects', () => {
     sun.setEnabled(false)
 
     assert.equal(seen.length, 0)
+})
+
+test('fades direct sunlight through the twilight band below the horizon', () => {
+    assert.equal(sunLightFactor(1), 1)
+    assert.equal(sunLightFactor(0), 1)
+    assert.equal(sunLightFactor(-1), 0)
+
+    const twilight = sunLightFactor(-0.02)
+    assert.ok(twilight > 0 && twilight < 1)
+    assert.ok(sunLightFactor(-0.02) > sunLightFactor(-0.03))
 })

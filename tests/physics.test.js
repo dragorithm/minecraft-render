@@ -5,7 +5,7 @@ import { cosineHemisphereSample, diffuseRadiance, directIrradiance, lambertianBr
 import { grassDirectIrradiance, grassRadiance, verticalIndirectIrradiance, verticalIndirectRadiance } from '../src/physics/analytic.js'
 import { measureAlbedos } from '../src/physics/albedo.js'
 import { readPng } from '../src/physics/png.js'
-import { computeProbe, createProbes, createRandom, createScene, sunDirectionFromTick } from '../src/physics/reference.js'
+import { SUN_IRRADIANCE, computeProbe, createProbes, createRandom, createScene, sunDirectionFromTick } from '../src/physics/reference.js'
 import { dot } from '../src/physics/math.js'
 
 const assertColorClose = (actual, expected, tolerance = 1e-6) => {
@@ -101,15 +101,27 @@ test('matches the analytic grass bounce with an unoccluded Monte Carlo probe', (
     })
 })
 
-test('accounts for sun below the horizon and daytime directions', () => {
+test('fades sun irradiance through the twilight band and removes it below the horizon', () => {
     assertColorClose(sunDirectionFromTick(0), [1, 0, 0])
     assertColorClose(sunDirectionFromTick(6000), [0, 1, 0])
     assertColorClose(sunDirectionFromTick(12000), [-1, 0, 0])
+
     const night = createScene({ grassAlbedo: [0.1, 0.7, 0.1], skinAlbedo: [0.5, 0.5, 0.5], tick: 18000 })
     assert.equal(night.sunIrradiance, 0)
-    const sunset = createScene({ grassAlbedo: [0.1, 0.7, 0.1], skinAlbedo: [0.5, 0.5, 0.5], tick: 12000 })
-    assert.equal(sunset.sunIrradiance, 0)
     assertColorClose(diffuseRadiance([0.5, 0.5, 0.5], directIrradiance([0, 1, 0], night.sunDirection, night.sunIrradiance)), [0, 0, 0])
+
+    const twilight = createScene({ grassAlbedo: [0.1, 0.7, 0.1], skinAlbedo: [0.5, 0.5, 0.5], tick: 12100 })
+    assert.ok(twilight.sunIrradiance > 0 && twilight.sunIrradiance < SUN_IRRADIANCE)
+
+    const afterGlow = createScene({ grassAlbedo: [0.1, 0.7, 0.1], skinAlbedo: [0.5, 0.5, 0.5], tick: 12200 })
+    assert.equal(afterGlow.sunIrradiance, 0)
+
+    for (const tick of [0, 12000]) {
+        const horizon = createScene({ grassAlbedo: [0.1, 0.7, 0.1], skinAlbedo: [0.5, 0.5, 0.5], tick })
+        assert.equal(horizon.sunIrradiance, SUN_IRRADIANCE)
+        assertColorClose(directIrradiance([0, 1, 0], horizon.sunDirection, horizon.sunIrradiance), [0, 0, 0])
+        assert.notEqual(directIrradiance([Math.sign(horizon.sunDirection[0]), 0, 0], horizon.sunDirection, horizon.sunIrradiance)[0], 0)
+    }
 })
 
 test('green grass bounce spills into the character surface', () => {

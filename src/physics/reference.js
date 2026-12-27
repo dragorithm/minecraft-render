@@ -1,6 +1,7 @@
 import { cosineHemisphereSample, diffuseRadiance, directIrradiance } from './brdf.js'
 import { addColor, greenSpill, multiplyColor, scaleColor, zeroColor } from './color.js'
 import { add, scale } from './math.js'
+import { sunLightFactor } from '../sun-state.js'
 import TICKS_PER_DAY from '../time-cycle.js'
 
 export { TICKS_PER_DAY }
@@ -10,7 +11,6 @@ export const DEFAULT_SAMPLES = 8192
 export const DEFAULT_MAX_BOUNCES = 3
 
 const RAY_EPSILON = 1e-7
-const SUN_HORIZON_EPSILON = 1e-6
 
 const boxFromUnits = (center, half, albedo) => ({
     center: center.map(value => value * METERS_PER_UNIT),
@@ -79,7 +79,7 @@ export const createScene = ({ grassAlbedo, skinAlbedo, tick, boxes = createChara
         boxes,
         grassAlbedo,
         sunDirection,
-        sunIrradiance: sunDirection[1] > SUN_HORIZON_EPSILON ? SUN_IRRADIANCE : 0,
+        sunIrradiance: SUN_IRRADIANCE * sunLightFactor(sunDirection[1]),
     }
 }
 

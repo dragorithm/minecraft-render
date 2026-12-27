@@ -24,7 +24,8 @@ direct sun lighting and diffuse grass bounce.
 - Character scale: $32$ model units are treated as $1.8\,\mathrm{m}$, so one model unit is $0.05625\,\mathrm{m}$.
 - Reference clear-sky normal sun irradiance: $1000\,\mathrm{W}/\mathrm{m}^2$.
 - Sun direction for a tick: $(\cos\theta, \sin\theta, 0)$, where $\theta = (\mathrm{tick}/24000)\cdot 2\pi$.
-- Sun irradiance is zero when the sun is at or below the horizon.
+- Sun irradiance is full at and above the horizon, then fades through the same twilight band as the viewer's sky and becomes zero about 2.3
+  degrees below the horizon. A horizontal surface receives zero direct irradiance below the horizon because of the cosine factor.
 
 ## Quantities
 

@@ -1,5 +1,22 @@
 export const SUN_INTENSITY = 3.5
 
+// Three.js Sky keeps lighting the sun down to this elevation (~2.3 degrees below the horizon).
+const SUN_HORIZON_Y = Math.cos(1.6110731556870734)
+
+/**
+ * Convert a sun direction's vertical component into a direct-light factor.
+ * The sun is fully bright at and above the horizon, then fades through the
+ * same twilight band used by the sky shader before it turns off.
+ *
+ * @param {number} y Vertical component of the unit sun direction.
+ * @returns {number} Direct-light factor between 0 and 1.
+ */
+export const sunLightFactor = y => {
+    if (y >= 0) return 1
+    if (y <= SUN_HORIZON_Y) return 0
+    return 1 - y / SUN_HORIZON_Y
+}
+
 /**
  * Shared sun switch and time-of-day state.
  *
