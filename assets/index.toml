@@ -6,3 +6,22 @@ authorLink = 'https://opengameart.org/users/dimred'
 attribution = 'Original Art by Dimred for OpenGameArt.org'
 changes = 'None.'
 localPath = 'assets/grass_top.png'
+
+[redstone-lamp]
+author = 'cjbseattle'
+source = 'https://modrinth.com/resourcepack/black-and-white-redstone-lamps'
+copying = 'License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/'
+authorLink = 'https://modrinth.com/user/cjbseattle'
+attribution = 'Original Art by cjbseattle for Modrinth; lamp texture base from MattPack by mattbattwing'
+changes = 'AI-adapted from the original unlit lamp texture.'
+localPath = 'assets/redstone_lamp.png'
+
+[redstone-lamp-on]
+author = 'cjbseattle'
+source = 'https://modrinth.com/resourcepack/black-and-white-redstone-lamps'
+copying = 'License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/'
+authorLink = 'https://modrinth.com/user/cjbseattle'
+attribution = 'Original Art by cjbseattle for Modrinth; lamp texture base from MattPack by mattbattwing'
+changes = 'None.'
+localPath = 'assets/redstone_lamp_on.png'
+

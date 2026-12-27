@@ -5,6 +5,7 @@ const roleButton = document.getElementById('clickgui-role')
 const roleWarning = document.getElementById('clickgui-role-warning')
 const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
+const redstoneLampButton = document.getElementById('clickgui-redstone-lamp')
 const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
 
 /**
@@ -13,9 +14,10 @@ const lightDirectionButtons = document.querySelectorAll('[data-light-direction]'
  * @param {import('./sun-state.js').default} sun Shared sun state.
  * @param {(visible: boolean) => void} setRoleVisible Toggle the character visibility.
  * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
+ * @param {(lit: boolean) => void} setRedstoneLamps Toggle the redstone lamps.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, setRoleVisible, applyLightDirection) => {
+const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamps) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     sun.subscribe(state => {
@@ -24,6 +26,7 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection) => {
     sunButton.addEventListener('click', () => sun.setEnabled(!sun.enabled))
 
     let roleVisible = true
+    let redstoneLampsLit = false
     let roleHovered = false
     let roleFocused = false
     let warningPinned = false
@@ -36,6 +39,12 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection) => {
         roleVisible = !roleVisible
         roleButton.setAttribute('aria-pressed', String(roleVisible))
         setRoleVisible(roleVisible)
+    })
+
+    redstoneLampButton.addEventListener('click', () => {
+        redstoneLampsLit = !redstoneLampsLit
+        redstoneLampButton.setAttribute('aria-pressed', String(redstoneLampsLit))
+        setRedstoneLamps(redstoneLampsLit)
     })
 
     roleWrap.addEventListener('mouseenter', () => {

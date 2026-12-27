@@ -5,6 +5,7 @@ import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import { applyLightDirection } from './light-direction.js'
+import setupRedstoneLamps from './redstone-lamps.js'
 import setupRotation from './rotation.js'
 import drawSkin, { setSkinSource } from './skin.js'
 import setupSkinDialog from './dialog-skin.js'
@@ -59,6 +60,7 @@ if (renderSkin3D) {
 setupSun(renderSkin3D?.scene, sun)
 setupSky(renderSkin3D?.scene, sun)
 setupFloor(renderSkin3D?.scene, sun)
+const setRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun)
 const setTime = setupTime(sun)
 setupDownload()
 const setRotation = setupRotation(renderSkin3D)
@@ -79,6 +81,7 @@ const setSkinAvailable = setupClickGui(
             setRotation,
             setUnderLight: enabled => sun.setUnderLight(enabled),
         }),
+    setRedstoneLamps,
 )
 
 const applySkin = async source => {

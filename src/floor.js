@@ -1,25 +1,11 @@
-import {
-    AdditiveBlending,
-    CanvasTexture,
-    Color,
-    HemisphereLight,
-    Mesh,
-    MeshBasicMaterial,
-    MeshStandardMaterial,
-    NearestFilter,
-    PlaneGeometry,
-    RepeatWrapping,
-    TextureLoader,
-} from 'three'
+import { Color, HemisphereLight, Mesh, MeshStandardMaterial, NearestFilter, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three'
 import { SUN_INTENSITY, sunLightFactor } from './sun-state.js'
 import TICKS_PER_DAY from './time-cycle.js'
 import grassTop from '../assets/grass_top.png'
 
 const FLOOR_SIZE = 1024
-const FLOOR_Y = -16
+export const FLOOR_Y = -32
 const BLOCK_SIZE = 16
-const UNDER_GLOW_SIZE = 32
-const UNDER_GLOW_TEXTURE_SIZE = 256
 const SKY_BOUNCE_COLOR = 0xbfe3ff
 const SUNSET_BOUNCE_COLOR = 0xffcfa3
 const SKY_BOUNCE_DAY = new Color(SKY_BOUNCE_COLOR)
@@ -64,39 +50,6 @@ const setupFloor = (scene, sun) => {
     floor.position.y = FLOOR_Y
     scene.add(floor)
 
-    const glowCanvas = document.createElement('canvas')
-    glowCanvas.width = UNDER_GLOW_TEXTURE_SIZE
-    glowCanvas.height = UNDER_GLOW_TEXTURE_SIZE
-    const glowContext = glowCanvas.getContext('2d')
-    const glowGradient = glowContext.createRadialGradient(
-        UNDER_GLOW_TEXTURE_SIZE / 2,
-        UNDER_GLOW_TEXTURE_SIZE / 2,
-        0,
-        UNDER_GLOW_TEXTURE_SIZE / 2,
-        UNDER_GLOW_TEXTURE_SIZE / 2,
-        UNDER_GLOW_TEXTURE_SIZE / 2,
-    )
-    glowGradient.addColorStop(0, 'rgba(215, 255, 175, 0.9)')
-    glowGradient.addColorStop(0.45, 'rgba(130, 235, 105, 0.45)')
-    glowGradient.addColorStop(1, 'rgba(80, 200, 80, 0)')
-    glowContext.fillStyle = glowGradient
-    glowContext.fillRect(0, 0, UNDER_GLOW_TEXTURE_SIZE, UNDER_GLOW_TEXTURE_SIZE)
-
-    const underGlow = new Mesh(
-        new PlaneGeometry(UNDER_GLOW_SIZE, UNDER_GLOW_SIZE),
-        new MeshBasicMaterial({
-            map: new CanvasTexture(glowCanvas),
-            transparent: true,
-            blending: AdditiveBlending,
-            depthWrite: false,
-            toneMapped: false,
-        }),
-    )
-    underGlow.rotation.x = -Math.PI / 2
-    underGlow.position.y = FLOOR_Y + 0.05
-    underGlow.visible = false
-    scene.add(underGlow)
-
     const skyLight = new HemisphereLight(SKY_BOUNCE_DAY, 0x000000, DAY_BOUNCE_INTENSITY)
     scene.add(skyLight)
 
@@ -116,7 +69,6 @@ const setupFloor = (scene, sun) => {
         skyLight.color.copy(SKY_BOUNCE_DAY).lerp(SKY_BOUNCE_SUNSET, warmth)
         skyLight.intensity = state.enabled ? Math.max(NIGHT_BOUNCE_INTENSITY, DAY_BOUNCE_INTENSITY * twilightBoost * skyGlow) : 0
         bounceLight.intensity = state.enabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
-        underGlow.visible = state.enabled && state.underLight
     })
 }
 
