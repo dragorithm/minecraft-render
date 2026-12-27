@@ -1,8 +1,9 @@
 import { cosineHemisphereSample, diffuseRadiance, directIrradiance } from './brdf.js'
 import { addColor, greenSpill, multiplyColor, scaleColor, zeroColor } from './color.js'
 import { add, scale } from './math.js'
+import TICKS_PER_DAY from '../time-cycle.js'
 
-export const TICKS_PER_DAY = 24000
+export { TICKS_PER_DAY }
 export const METERS_PER_UNIT = 1.8 / 32
 export const SUN_IRRADIANCE = 1000
 export const DEFAULT_SAMPLES = 8192

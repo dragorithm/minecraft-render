@@ -1,11 +1,11 @@
 import { Color, HemisphereLight, Mesh, MeshStandardMaterial, NearestFilter, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three'
 import { SUN_INTENSITY } from './sun.js'
+import TICKS_PER_DAY from './time-cycle.js'
 import grassTop from '../assets/grass_top.png'
 
 const FLOOR_SIZE = 1024
 const FLOOR_Y = -16
 const BLOCK_SIZE = 16
-const TICKS_PER_DAY = 24000
 const SKY_BOUNCE_COLOR = 0xbfe3ff
 const SKY_BOUNCE_INTENSITY = 1
 const FLOOR_COLOR = 0x555555

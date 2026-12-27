@@ -1,6 +1,6 @@
 import { DirectionalLight } from 'three'
+import TICKS_PER_DAY from './time-cycle.js'
 
-const TICKS_PER_DAY = 24000
 const SUN_DISTANCE = 100
 export const SUN_INTENSITY = 3.5
 

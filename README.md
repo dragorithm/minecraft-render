@@ -1,6 +1,6 @@
 # Minecraft Render
 
-A browser-based Minecraft skin viewer that renders `assets/skin.png` as an interactive 3D character.
+A browser-based Minecraft skin viewer that renders a loaded Minecraft skin as an interactive 3D character.
 
 The page includes orbit camera controls, a time-controlled sun and sky, a grass floor, character rotation and reset controls.
 

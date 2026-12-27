@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { averageLinearColor, greenSpill, linearToSrgb, srgbToLinear } from '../src/physics/color.js'
+import { greenSpill, linearToSrgb, srgbToLinear } from '../src/physics/color.js'
 import { cosineHemisphereSample, diffuseRadiance, directIrradiance, lambertianBrdf } from '../src/physics/brdf.js'
 import { grassDirectIrradiance, grassRadiance, verticalIndirectIrradiance, verticalIndirectRadiance } from '../src/physics/analytic.js'
 import { measureAlbedos } from '../src/physics/albedo.js'
@@ -21,18 +21,15 @@ test('converts sRGB colors to linear and back', () => {
     assert.ok(Math.abs(linearToSrgb(srgbToLinear(0.37)) - 0.37) < 1e-9)
 })
 
-test('measures the grass and skin albedos from the PNG assets', () => {
+test('measures the grass albedo and exposes the reference skin albedo', () => {
     const grass = readPng(new URL('../assets/grass_top.png', import.meta.url))
-    const skin = readPng(new URL('../assets/skin.png', import.meta.url))
     assert.equal(grass.width, 16)
     assert.equal(grass.height, 16)
-    assert.equal(skin.width, 64)
-    assert.equal(skin.height, 64)
 
     const albedos = measureAlbedos()
     assertColorClose(albedos.grass, [0.039322, 0.799257, 0.017535], 1e-4)
     assert.ok(albedos.grass[1] > albedos.grass[0] && albedos.grass[1] > albedos.grass[2])
-    assert.ok(albedos.skin.every(value => value > 0 && value < 1))
+    assert.deepEqual(albedos.skin, [0.5, 0.5, 0.5])
 })
 
 test('uses a constant Lambertian BRDF and conserves energy', () => {

@@ -59,15 +59,17 @@ The reference model has $L_e = 0$. Direct sun light is evaluated analytically; i
 
 ### Albedo
 
-Albedo is measured from the bundled PNG textures rather than copied from the display material colour. Every texel is converted from sRGB to
-linear RGB and averaged with alpha weighting.
+Grass albedo is measured from the bundled grass texture rather than copied from the display material colour. Every texel is converted from
+sRGB to linear RGB and averaged with alpha weighting.
 
-Measured linear RGB albedo for the current assets:
+Measured linear RGB albedo for the bundled grass asset:
 
 | Asset                  |        R |        G |        B |
 | ---------------------- | -------: | -------: | -------: |
 | `assets/grass_top.png` | 0.039322 | 0.799257 | 0.017535 |
-| `assets/skin.png`      | 0.331667 | 0.174900 | 0.141232 |
+
+The character skin is loaded by the viewer at runtime, so no skin image is bundled. The reference report uses a fixed neutral linear RGB
+skin albedo of `(0.5, 0.5, 0.5)`; the model accepts any skin albedo as an input.
 
 The grass texture is physically very saturated: green reflectance is about $0.80$, while red and blue are below $0.04$. This is much greener
 than ordinary grass and is the main reason the reference model produces strong green colour spill. The viewer's `FLOOR_COLOR = 0x555555` in
@@ -138,8 +140,8 @@ Example values from a `4096`-sample run:
 
 | Time  | Grass direct E (W/m²) | Grass radiance RGB    | Back indirect E RGB   | Leg-back indirect E RGB |
 | ----- | --------------------: | --------------------- | --------------------- | ----------------------- |
-| 09:00 |                707.11 | (8.85, 179.90, 3.95)  | (11.74, 238.35, 5.21) | (8.07, 165.48, 3.59)    |
-| 12:00 |               1000.00 | (12.52, 254.41, 5.58) | (20.04, 406.87, 8.89) | (19.04, 389.80, 8.48)   |
+| 09:00 |                707.11 | (8.85, 179.90, 3.95)  | (11.79, 241.79, 5.26) | (8.08, 168.80, 3.60)    |
+| 12:00 |               1000.00 | (12.52, 254.41, 5.58) | (20.13, 412.69, 8.98) | (19.05, 395.97, 8.49)   |
 
 At noon the vertical character faces receive no direct sun because the sun is overhead. The grass still supplies strong indirect irradiance
 on the back, sides, and legs. The green channel dominates the red and blue channels by more than an order of magnitude, which is the
@@ -150,7 +152,7 @@ physical green spill. At night the reference model has no sun and no sky ambient
 `tests/physics.test.js` checks:
 
 - sRGB-to-linear conversion;
-- measured texture albedo values;
+- measured grass albedo;
 - Lambertian BRDF and energy conservation;
 - direct irradiance cosine law;
 - analytic vertical grass bounce;
