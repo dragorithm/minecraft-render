@@ -61,15 +61,13 @@ setupTime(sun)
 setupDownload()
 const resetRotation = setupRotation(renderSkin3D)
 
-const setRoleVisible = visible => {
+const setSkinAvailable = setupClickGui(sun, visible => {
     if (renderSkin3D) {
         renderSkin3D.playerWrapper.visible = visible
     } else {
         canvas.style.visibility = visible ? '' : 'hidden'
     }
-}
-
-setupClickGui(sun, setRoleVisible)
+})
 
 const applySkin = async source => {
     if (renderSkin3D) {
@@ -78,6 +76,7 @@ const applySkin = async source => {
         setSkinSource(source)
         await drawSkin()
     }
+    setSkinAvailable(true)
 }
 
 setupSkinDialog(applySkin)

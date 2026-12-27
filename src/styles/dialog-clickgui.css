@@ -31,7 +31,6 @@
 
 /* Give every category the translucent panel look from the reference design. */
 .clickgui-panel {
-    overflow: hidden;
     background: rgba(255, 255, 255, 0.9);
 }
 
@@ -55,7 +54,10 @@
 
 /* Style ClickGUI module rows as plain text actions. */
 .clickgui-module {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     width: 100%;
     padding: 0.2rem 1rem;
     font-family: inherit;
@@ -88,4 +90,53 @@
 .clickgui-module[aria-pressed='true']:hover {
     color: #fff;
     background: #2563eb;
+}
+
+/* Show a high-contrast warning mark when a module needs an unavailable resource. */
+.clickgui-module__warning {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: #dc2626;
+    cursor: default;
+}
+
+/* Reveal the error tooltip while hovering the warning mark. */
+.clickgui-module__warning::after {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    z-index: 2;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #fff;
+    text-align: left;
+    text-shadow: none;
+    pointer-events: none;
+    content: attr(data-tooltip);
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    opacity: 0;
+}
+
+/* Keep the tooltip readable when hovered. */
+.clickgui-module__warning:hover::after {
+    opacity: 1;
+}
+
+/* Hide the warning mark once the required skin is loaded. */
+.clickgui-module__warning[hidden] {
+    display: none;
 }
