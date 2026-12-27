@@ -1,5 +1,5 @@
 import { Color, HemisphereLight, Mesh, MeshStandardMaterial, NearestFilter, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three'
-import { SUN_INTENSITY } from './sun.js'
+import { SUN_INTENSITY } from './sun-state.js'
 import TICKS_PER_DAY from './time-cycle.js'
 import grassTop from '../assets/grass_top.png'
 
@@ -27,8 +27,9 @@ const GRASS_BOUNCE_COLOR = new Color(
  * Add a grass floor and its ground bounce light below the player.
  *
  * @param {import('three').Scene | null} scene Scene to add the floor to. Pass null in 2D fallback mode.
+ * @param {import('./sun-state.js').default} sun Shared sun state.
  */
-const setupFloor = (scene = null) => {
+const setupFloor = (scene, sun) => {
     if (!scene) return
 
     const texture = new TextureLoader().load(grassTop)
@@ -49,21 +50,11 @@ const setupFloor = (scene = null) => {
     const bounceLight = new HemisphereLight(0x000000, GRASS_BOUNCE_COLOR, 0)
     scene.add(bounceLight)
 
-    let sunEnabled = true
-    let currentTick = 0
-
-    const updateBounce = tick => {
-        currentTick = tick
-        const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
+    sun.subscribe(state => {
+        const angle = ((state.tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const daylight = Math.max(0, Math.sin(angle))
-        skyLight.intensity = sunEnabled ? SKY_BOUNCE_INTENSITY : 0
-        bounceLight.intensity = sunEnabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
-    }
-
-    window.addEventListener('time-change', event => updateBounce(event.detail))
-    window.addEventListener('sun-change', event => {
-        sunEnabled = event.detail
-        updateBounce(currentTick)
+        skyLight.intensity = state.enabled ? SKY_BOUNCE_INTENSITY : 0
+        bounceLight.intensity = state.enabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
     })
 }
 

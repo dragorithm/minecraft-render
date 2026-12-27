@@ -64,9 +64,11 @@ const parseTime = value => {
 }
 
 /**
- * Connect the time slider to the page and broadcast tick changes.
+ * Connect the time slider to the shared sun state.
+ *
+ * @param {import('./sun-state.js').default} sun Shared sun state.
  */
-const setupTime = () => {
+const setupTime = sun => {
     let activeHalf = 0
 
     const updateTime = (tick, half) => {
@@ -83,7 +85,7 @@ const setupTime = () => {
         timeSliderRoot.dataset.active = half === 1 ? 'night' : 'day'
         timeSliderRoot.style.setProperty('--slider-progress', progress)
         timeLabel.textContent = formatTime(tick)
-        window.dispatchEvent(new CustomEvent('time-change', { detail: tick }))
+        sun.setTick(tick)
     }
 
     const getTickFromPointer = (event, half) => {

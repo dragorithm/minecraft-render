@@ -5,11 +5,12 @@ const SKY_SCALE = 450000
 const SKY_EXPOSURE = 1
 
 /**
- * Add the sky to the scene and keep it in sync with the time slider.
+ * Add the sky to the scene and keep it in sync with the shared sun state.
  *
  * @param {import('three').Scene | null} scene Scene to add the sky to. Pass null in 2D fallback mode.
+ * @param {import('./sun-state.js').default} sun Shared sun state.
  */
-const setupSky = (scene = null) => {
+const setupSky = (scene, sun) => {
     if (!scene) return
 
     const sky = new Sky()
@@ -34,16 +35,12 @@ const setupSky = (scene = null) => {
     sky.material.needsUpdate = true
     scene.add(sky)
 
-    const updateSky = tick => {
-        const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
+    sun.subscribe(state => {
+        const angle = ((state.tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const x = Math.cos(angle)
         const y = Math.sin(angle)
         sky.material.uniforms.sunPosition.value.set(x, y, 0).normalize()
-    }
-
-    window.addEventListener('time-change', event => updateSky(event.detail))
-    window.addEventListener('sun-change', event => {
-        sky.material.uniforms.sunVisible.value = event.detail ? 1 : 0
+        sky.material.uniforms.sunVisible.value = state.enabled ? 1 : 0
     })
 }
 

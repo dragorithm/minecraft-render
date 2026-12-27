@@ -2,23 +2,18 @@ const dialog = document.getElementById('dialog-clickgui')
 const openButton = document.getElementById('clickgui-button')
 const sunButton = document.getElementById('clickgui-sun')
 
-let sunEnabled = true
-
-const setSunEnabled = enabled => {
-    if (enabled === sunEnabled) return
-
-    sunEnabled = enabled
-    sunButton.setAttribute('aria-pressed', String(enabled))
-    window.dispatchEvent(new CustomEvent('sun-change', { detail: enabled }))
-}
-
 /**
- * Connect the About dialog's ClickGUI button and the module panels.
+ * Connect the top-right ClickGUI button and the module panels.
+ *
+ * @param {import('./sun-state.js').default} sun Shared sun state.
  */
-const setupClickGui = () => {
+const setupClickGui = sun => {
     openButton.addEventListener('click', () => dialog.showModal())
 
-    sunButton.addEventListener('click', () => setSunEnabled(!sunEnabled))
+    sun.subscribe(state => {
+        sunButton.setAttribute('aria-pressed', String(state.enabled))
+    })
+    sunButton.addEventListener('click', () => sun.setEnabled(!sun.enabled))
 }
 
 export default setupClickGui

@@ -9,8 +9,10 @@ import drawSkin, { setSkinSource } from './skin.js'
 import setupSkinDialog from './dialog-skin.js'
 import setupSky from './sky.js'
 import setupSun from './sun.js'
+import SunState from './sun-state.js'
 import setupTime from './time.js'
 
+const sun = new SunState()
 const canvas = document.getElementById('skin-viewer')
 const resetButton = document.getElementById('reset')
 const readOnlyButton = document.getElementById('read-only')
@@ -44,18 +46,18 @@ const resetCamera = () => {
 if (renderSkin3D) {
     renderSkin3D.globalLight.intensity = 0
     const cameraLightIntensity = renderSkin3D.cameraLight.intensity
-    window.addEventListener('sun-change', event => {
-        renderSkin3D.cameraLight.intensity = event.detail ? cameraLightIntensity : 0
+    sun.subscribe(state => {
+        renderSkin3D.cameraLight.intensity = state.enabled ? cameraLightIntensity : 0
     })
     resetCamera()
 } else {
     drawSkin()
 }
 
-setupSun(renderSkin3D?.scene)
-setupSky(renderSkin3D?.scene)
-setupFloor(renderSkin3D?.scene)
-setupTime()
+setupSun(renderSkin3D?.scene, sun)
+setupSky(renderSkin3D?.scene, sun)
+setupFloor(renderSkin3D?.scene, sun)
+setupTime(sun)
 setupDownload()
 const resetRotation = setupRotation(renderSkin3D)
 
@@ -70,7 +72,7 @@ const applySkin = async source => {
 
 setupSkinDialog(applySkin)
 setupAbout()
-setupClickGui()
+setupClickGui(sun)
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {
