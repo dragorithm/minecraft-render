@@ -11,6 +11,7 @@
         <div id="top-actions">
             <button id="download" type="button">Download</button>
             <button id="skin-button" type="button">Skin</button>
+            <button id="clickgui-button" type="button">ClickGUI</button>
             <button id="about-button" type="button">About</button>
         </div>
         <canvas id="skin-viewer" width="300" height="400"></canvas>
@@ -86,6 +87,20 @@
             <div class="dialog__actions dialog__actions--fill">
                 <button id="dialog-editor-cancel" type="button">Cancel</button>
                 <button id="dialog-editor-apply" type="button">Apply</button>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog--clickgui" id="dialog-clickgui" aria-label="ClickGUI">
+            <div class="clickgui__panels">
+                <section class="clickgui-panel" aria-labelledby="clickgui-control-title">
+                    <h2 class="clickgui-panel__title" id="clickgui-control-title">Control</h2>
+                    <div class="clickgui-panel__items"></div>
+                </section>
+                <section class="clickgui-panel" aria-labelledby="clickgui-entities-title">
+                    <h2 class="clickgui-panel__title" id="clickgui-entities-title">Entities</h2>
+                    <div class="clickgui-panel__items">
+                        <button class="clickgui-module" id="clickgui-sun" type="button" aria-pressed="true">Sun</button>
+                    </div>
+                </section>
             </div>
         </dialog>
         <p id="status" role="status" hidden></p>

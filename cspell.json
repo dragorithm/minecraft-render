@@ -7,6 +7,7 @@
         "bitangent",
         "brdf",
         "btih",
+        "clickgui",
         "crafatar",
         "crafthead",
         "dialog",
@@ -26,6 +27,7 @@
         "plte",
         "skinview",
         "smol",
+        "sundisk",
         "texel",
         "unoccluded",
         "vite"

@@ -1,5 +1,6 @@
 import * as skinview3d from 'skinview3d'
 import setupAbout from './dialog-about.js'
+import setupClickGui from './dialog-clickgui.js'
 import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
@@ -42,6 +43,10 @@ const resetCamera = () => {
 
 if (renderSkin3D) {
     renderSkin3D.globalLight.intensity = 0
+    const cameraLightIntensity = renderSkin3D.cameraLight.intensity
+    window.addEventListener('sun-change', event => {
+        renderSkin3D.cameraLight.intensity = event.detail ? cameraLightIntensity : 0
+    })
     resetCamera()
 } else {
     drawSkin()
@@ -65,6 +70,7 @@ const applySkin = async source => {
 
 setupSkinDialog(applySkin)
 setupAbout()
+setupClickGui()
 
 window.addEventListener('resize', () => {
     if (renderSkin3D) {

@@ -15,16 +15,24 @@ const setupSun = (scene = null) => {
     const sunLight = new DirectionalLight(0xffffff, SUN_INTENSITY)
     scene.add(sunLight)
 
+    let sunEnabled = true
+    let currentTick = 0
+
     const updateSun = tick => {
+        currentTick = tick
         const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const x = Math.cos(angle) * SUN_DISTANCE
         const y = Math.sin(angle) * SUN_DISTANCE
 
         sunLight.position.set(x, y, 0)
-        sunLight.intensity = SUN_INTENSITY * Math.max(0, Math.sin(angle))
+        sunLight.intensity = sunEnabled ? SUN_INTENSITY * Math.max(0, Math.sin(angle)) : 0
     }
 
     window.addEventListener('time-change', event => updateSun(event.detail))
+    window.addEventListener('sun-change', event => {
+        sunEnabled = event.detail
+        updateSun(currentTick)
+    })
 }
 
 export default setupSun

@@ -23,8 +23,14 @@ const setupSky = (scene = null) => {
         )
         .replace(
             'gl_FragColor = vec4( retColor, 1.0 );',
-            `gl_FragColor = vec4( retColor * ${SKY_EXPOSURE.toFixed(1)} / ( retColor + vec3( 1.0 ) ), 1.0 );`,
+            `gl_FragColor = vec4( retColor * ${SKY_EXPOSURE.toFixed(1)} / ( retColor + vec3( 1.0 ) ) * sunVisible, 1.0 );`,
         )
+        .replace('uniform float mieDirectionalG;', 'uniform float mieDirectionalG;\n\t\tuniform float sunVisible;')
+        .replace(
+            'float sundisk = smoothstep( sunAngularDiameterCos, sunAngularDiameterCos + 0.00002, cosTheta );',
+            'float sundisk = smoothstep( sunAngularDiameterCos, sunAngularDiameterCos + 0.00002, cosTheta ) * sunVisible;',
+        )
+    sky.material.uniforms.sunVisible = { value: 1 }
     sky.material.needsUpdate = true
     scene.add(sky)
 
@@ -36,6 +42,9 @@ const setupSky = (scene = null) => {
     }
 
     window.addEventListener('time-change', event => updateSky(event.detail))
+    window.addEventListener('sun-change', event => {
+        sky.material.uniforms.sunVisible.value = event.detail ? 1 : 0
+    })
 }
 
 export default setupSky

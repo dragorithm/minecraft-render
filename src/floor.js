@@ -49,13 +49,22 @@ const setupFloor = (scene = null) => {
     const bounceLight = new HemisphereLight(0x000000, GRASS_BOUNCE_COLOR, 0)
     scene.add(bounceLight)
 
+    let sunEnabled = true
+    let currentTick = 0
+
     const updateBounce = tick => {
+        currentTick = tick
         const angle = ((tick % TICKS_PER_DAY) / TICKS_PER_DAY) * Math.PI * 2
         const daylight = Math.max(0, Math.sin(angle))
-        bounceLight.intensity = SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight
+        skyLight.intensity = sunEnabled ? SKY_BOUNCE_INTENSITY : 0
+        bounceLight.intensity = sunEnabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
     }
 
     window.addEventListener('time-change', event => updateBounce(event.detail))
+    window.addEventListener('sun-change', event => {
+        sunEnabled = event.detail
+        updateBounce(currentTick)
+    })
 }
 
 export default setupFloor
