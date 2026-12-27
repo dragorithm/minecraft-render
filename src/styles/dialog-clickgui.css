@@ -92,9 +92,13 @@
     background: #2563eb;
 }
 
+/* Keep the Role button and its tooltip in one hover/focus area. */
+.clickgui-module-wrap {
+    position: relative;
+}
+
 /* Show a high-contrast warning mark when a module needs an unavailable resource. */
 .clickgui-module__warning {
-    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -109,8 +113,8 @@
     cursor: default;
 }
 
-/* Reveal the error tooltip while hovering the warning mark. */
-.clickgui-module__warning::after {
+/* Show the tooltip as selectable DOM text so it can be copied. */
+.clickgui-tooltip {
     position: absolute;
     top: calc(100% + 0.35rem);
     right: 0;
@@ -124,16 +128,15 @@
     color: #fff;
     text-align: left;
     text-shadow: none;
-    pointer-events: none;
-    content: attr(data-tooltip);
+    user-select: text;
+    cursor: text;
     background: rgba(0, 0, 0, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.35);
-    opacity: 0;
 }
 
-/* Keep the tooltip readable when hovered. */
-.clickgui-module__warning:hover::after {
-    opacity: 1;
+/* Hide the tooltip until it is hovered, focused, or pinned. */
+.clickgui-tooltip[hidden] {
+    display: none;
 }
 
 /* Hide the warning mark once the required skin is loaded. */
