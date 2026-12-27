@@ -29,7 +29,7 @@ const editAngle = (value, label, apply) => {
  * Connect the yaw and pitch readouts to the viewer camera.
  *
  * @param {import('skinview3d').SkinViewer} viewer 3D skin viewer.
- * @returns {() => void} Refresh the displayed angles from the viewer.
+ * @returns {{ updateAngles: () => void, setCameraAngles: (yaw: number, pitch: number) => void }} Angle controls.
  */
 const setupAngles = viewer => {
     let rawYaw = 0
@@ -69,7 +69,7 @@ const setupAngles = viewer => {
         editAngle(rawPitch, 'Edit pitch', pitch => setCameraAngles(rawYaw, pitch))
     })
 
-    return updateAngles
+    return { updateAngles, setCameraAngles }
 }
 
 export default setupAngles

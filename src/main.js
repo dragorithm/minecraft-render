@@ -4,6 +4,7 @@ import setupClickGui from './dialog-clickgui.js'
 import setupAngles from './angles.js'
 import setupDownload from './download.js'
 import setupFloor from './floor.js'
+import { applyLightDirection } from './light-direction.js'
 import setupRotation from './rotation.js'
 import drawSkin, { setSkinSource } from './skin.js'
 import setupSkinDialog from './dialog-skin.js'
@@ -33,14 +34,15 @@ const renderSkin3D = canCreateWebGLContext()
       })
     : null
 
-const updateAngles = renderSkin3D ? setupAngles(renderSkin3D) : null
+const angleControls = renderSkin3D ? setupAngles(renderSkin3D) : null
+const updateAngles = angleControls?.updateAngles
 
 const resetCamera = () => {
     renderSkin3D.resetCameraPose()
     const distance = renderSkin3D.camera.position.length()
     renderSkin3D.camera.position.set(distance, 0, 0)
     renderSkin3D.controls.update()
-    updateAngles()
+    updateAngles?.()
 }
 
 if (renderSkin3D) {
@@ -57,17 +59,27 @@ if (renderSkin3D) {
 setupSun(renderSkin3D?.scene, sun)
 setupSky(renderSkin3D?.scene, sun)
 setupFloor(renderSkin3D?.scene, sun)
-setupTime(sun)
+const setTime = setupTime(sun)
 setupDownload()
-const resetRotation = setupRotation(renderSkin3D)
+const setRotation = setupRotation(renderSkin3D)
 
-const setSkinAvailable = setupClickGui(sun, visible => {
-    if (renderSkin3D) {
-        renderSkin3D.playerWrapper.visible = visible
-    } else {
-        canvas.style.visibility = visible ? '' : 'hidden'
-    }
-})
+const setSkinAvailable = setupClickGui(
+    sun,
+    visible => {
+        if (renderSkin3D) {
+            renderSkin3D.playerWrapper.visible = visible
+        } else {
+            canvas.style.visibility = visible ? '' : 'hidden'
+        }
+    },
+    name =>
+        applyLightDirection(name, {
+            setCameraAngles: angleControls?.setCameraAngles,
+            setTime,
+            setRotation,
+            setUnderLight: enabled => sun.setUnderLight(enabled),
+        }),
+)
 
 const applySkin = async source => {
     if (renderSkin3D) {
@@ -92,7 +104,7 @@ window.addEventListener('resize', () => {
 })
 
 resetButton.addEventListener('click', () => {
-    resetRotation()
+    setRotation(0)
     if (renderSkin3D) {
         resetCamera()
     } else drawSkin()

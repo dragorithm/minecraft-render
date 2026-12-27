@@ -10,7 +10,7 @@ const rotationLabel = document.getElementById('rotation-label')
  * Connect the rotation slider to the character's yaw.
  *
  * @param {import('skinview3d').SkinViewer | null} viewer Viewer instance, or null in 2D fallback mode.
- * @returns {() => void} Function that resets the rotation to the default angle.
+ * @returns {(degrees: number) => void} Function that sets the character rotation in degrees.
  */
 const setupRotation = viewer => {
     const updateRotation = degrees => {
@@ -78,9 +78,7 @@ const setupRotation = viewer => {
 
     updateRotation(Number(rotationSlider.value))
 
-    return () => {
-        updateRotation(0)
-    }
+    return updateRotation
 }
 
 export default setupRotation

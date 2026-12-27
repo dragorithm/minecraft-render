@@ -81,6 +81,18 @@ test('stops notifying unsubscribed effects', () => {
     assert.equal(seen.length, 0)
 })
 
+test('clears the under light when time changes', () => {
+    const sun = new SunState()
+    sun.setUnderLight(true)
+    assert.equal(sun.underLight, true)
+
+    sun.setTick(18000)
+    assert.equal(sun.underLight, false)
+
+    sun.setUnderLight(true)
+    assert.equal(sun.underLight, true)
+})
+
 test('fades direct sunlight through the twilight band below the horizon', () => {
     assert.equal(sunLightFactor(1), 1)
     assert.equal(sunLightFactor(0), 1)

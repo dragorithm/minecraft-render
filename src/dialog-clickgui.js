@@ -5,15 +5,17 @@ const roleButton = document.getElementById('clickgui-role')
 const roleWarning = document.getElementById('clickgui-role-warning')
 const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
+const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
 
 /**
  * Connect the top-right ClickGUI button and the module panels.
  *
  * @param {import('./sun-state.js').default} sun Shared sun state.
  * @param {(visible: boolean) => void} setRoleVisible Toggle the character visibility.
+ * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, setRoleVisible) => {
+const setupClickGui = (sun, setRoleVisible, applyLightDirection) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     sun.subscribe(state => {
@@ -73,6 +75,12 @@ const setupClickGui = (sun, setRoleVisible) => {
         roleFocused = false
         syncTooltip()
     })
+
+    for (const button of lightDirectionButtons) {
+        button.addEventListener('click', () => {
+            applyLightDirection(button.dataset.lightDirection)
+        })
+    }
 
     syncTooltip()
 
