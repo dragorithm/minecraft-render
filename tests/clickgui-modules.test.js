@@ -1,0 +1,69 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import createClickGuiModules from '../src/controls/clickgui-modules.js'
+import SolarPanel from '../src/controls/solar-panel.js'
+import RedstoneLampState from '../src/state/redstone-lamp-state.js'
+import SunState from '../src/state/sun-state.js'
+
+const createModules = overrides => {
+    const sun = new SunState()
+    const lamps = new RedstoneLampState()
+    const solarPanel = new SolarPanel(sun, lamps, false)
+    const calls = { role: [], fps: [], shadows: [], light: [] }
+
+    const modules = createClickGuiModules({
+        sun,
+        lamps,
+        solarPanel,
+        setRoleVisible: visible => calls.role.push(visible),
+        setFpsReducer: enabled => calls.fps.push(enabled),
+        setShadows: enabled => calls.shadows.push(enabled),
+        applyLightDirection: name => calls.light.push(name),
+        roleVisible: true,
+        fpsReducerEnabled: true,
+        shadowsEnabled: true,
+        ...overrides,
+    })
+
+    return { modules, sun, lamps, solarPanel, calls }
+}
+
+test('toggles module state through the shared trigger', () => {
+    const { modules, sun } = createModules()
+
+    modules.trigger(modules.get('sun'))
+
+    assert.equal(sun.enabled, false)
+    assert.equal(modules.get('sun').getEnabled(), false)
+})
+
+test('toggles local state and notifies subscribers', () => {
+    const { modules, calls } = createModules()
+    let notifications = 0
+    modules.subscribe(() => notifications++)
+    notifications = 0
+
+    modules.trigger(modules.get('role'))
+
+    assert.deepEqual(calls.role, [false])
+    assert.equal(modules.get('role').getEnabled(), false)
+    assert.equal(notifications, 1)
+})
+
+test('manually switching the redstone lamp disables solar control', () => {
+    const { modules, lamps, solarPanel } = createModules()
+    solarPanel.setEnabled(true)
+
+    modules.setEnabled(modules.get('redstone-lamp'), true)
+
+    assert.equal(lamps.lit, true)
+    assert.equal(solarPanel.enabled, false)
+})
+
+test('runs one-shot lighting-direction actions', () => {
+    const { modules, calls } = createModules()
+
+    modules.trigger(modules.get('light-direction:SideLighting'))
+
+    assert.deepEqual(calls.light, ['SideLighting'])
+})

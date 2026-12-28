@@ -6,7 +6,7 @@
     max-height: none;
     margin: 0;
     padding: 0.5rem;
-    color: #292d2d;
+    color: var(--clickgui-color);
     text-shadow: none;
     background: rgba(0, 0, 0, 0.08);
     border: none;
@@ -31,7 +31,7 @@
 
 /* Give every category the translucent panel look from the reference design. */
 .clickgui-panel {
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--clickgui-fill);
 }
 
 /* Style panel headers as pale headings with light typography. */
@@ -72,10 +72,10 @@
     cursor: pointer;
 }
 
-/* Highlight module rows on hover. */
+/* Highlight module rows with the same hover colours as the settings buttons. */
 .clickgui-module:hover {
-    color: #292d2d;
-    background: rgba(0, 0, 0, 0.08);
+    color: var(--ui-color);
+    background: var(--clickgui-color);
     border-color: transparent;
 }
 

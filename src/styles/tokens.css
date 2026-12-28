@@ -14,6 +14,8 @@
     --ui-space-md: 1.25rem;
     --ui-font-sm: 1rem;
     --ui-font-md: 1.125rem;
+    --clickgui-fill: rgba(255, 255, 255, 0.9);
+    --clickgui-color: #292d2d;
     --slider-track-height: 0.625rem;
     --slider-thumb-width: 0.875rem;
     --slider-thumb-height: 1.5rem;

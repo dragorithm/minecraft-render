@@ -97,17 +97,37 @@
                 <section class="clickgui-panel" aria-labelledby="clickgui-control-title">
                     <h2 class="clickgui-panel__title" id="clickgui-control-title">Control</h2>
                     <div class="clickgui-panel__items">
-                        <button class="clickgui-module" id="clickgui-fps-reducer" type="button" aria-pressed="true">FPSReducer</button>
-                        <button class="clickgui-module" id="clickgui-solar-panel" type="button" aria-pressed="true">SolarPanel</button>
+                        <button
+                            class="clickgui-module"
+                            id="clickgui-fps-reducer"
+                            type="button"
+                            aria-pressed="true"
+                            data-module-id="fps-reducer"
+                        >
+                            FPSReducer
+                        </button>
+                        <button
+                            class="clickgui-module"
+                            id="clickgui-solar-panel"
+                            type="button"
+                            aria-pressed="true"
+                            data-module-id="solar-panel"
+                        >
+                            SolarPanel
+                        </button>
                     </div>
                 </section>
                 <section class="clickgui-panel" aria-labelledby="clickgui-entities-title">
                     <h2 class="clickgui-panel__title" id="clickgui-entities-title">Entities</h2>
                     <div class="clickgui-panel__items">
-                        <button class="clickgui-module" id="clickgui-sun" type="button" aria-pressed="true">Sun</button>
-                        <button class="clickgui-module" id="clickgui-shadow" type="button" aria-pressed="true">Shadow</button>
+                        <button class="clickgui-module" id="clickgui-sun" type="button" aria-pressed="true" data-module-id="sun">
+                            Sun
+                        </button>
+                        <button class="clickgui-module" id="clickgui-shadow" type="button" aria-pressed="true" data-module-id="shadow">
+                            Shadow
+                        </button>
                         <div class="clickgui-module-wrap">
-                            <button class="clickgui-module" id="clickgui-role" type="button" aria-pressed="true">
+                            <button class="clickgui-module" id="clickgui-role" type="button" aria-pressed="true" data-module-id="role">
                                 <span>Role</span>
                                 <span
                                     class="clickgui-module__warning"
@@ -123,32 +143,101 @@
                                 No skin loaded. Load a skin with the Skin button.
                             </div>
                         </div>
-                        <button class="clickgui-module" id="clickgui-redstone-lamp" type="button" aria-pressed="false">RedStoneLamp</button>
+                        <button
+                            class="clickgui-module"
+                            id="clickgui-redstone-lamp"
+                            type="button"
+                            aria-pressed="false"
+                            data-module-id="redstone-lamp"
+                        >
+                            RedStoneLamp
+                        </button>
                     </div>
                 </section>
                 <section class="clickgui-panel" aria-labelledby="clickgui-light-direction-title">
                     <h2 class="clickgui-panel__title" id="clickgui-light-direction-title">LightDirection</h2>
                     <div class="clickgui-panel__items">
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="FrontLighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="FrontLighting"
+                            data-module-id="light-direction:FrontLighting"
+                        >
                             FrontLighting
                         </button>
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="Front-SideLighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="Front-SideLighting"
+                            data-module-id="light-direction:Front-SideLighting"
+                        >
                             Front-SideLighting
                         </button>
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="SideLighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="SideLighting"
+                            data-module-id="light-direction:SideLighting"
+                        >
                             SideLighting
                         </button>
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="Backlighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="Backlighting"
+                            data-module-id="light-direction:Backlighting"
+                        >
                             Backlighting
                         </button>
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="TopLighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="TopLighting"
+                            data-module-id="light-direction:TopLighting"
+                        >
                             TopLighting
                         </button>
-                        <button class="clickgui-module clickgui-action" type="button" data-light-direction="UnderLighting">
+                        <button
+                            class="clickgui-module clickgui-action"
+                            type="button"
+                            data-light-direction="UnderLighting"
+                            data-module-id="light-direction:UnderLighting"
+                        >
                             UnderLighting
                         </button>
                     </div>
                 </section>
+            </div>
+        </dialog>
+        <dialog class="dialog dialog--clickgui-module" id="dialog-clickgui-module" aria-labelledby="clickgui-module-title">
+            <div class="dialog__body">
+                <div class="clickgui-module-edit__row">
+                    <h2 class="clickgui-module-edit__title" id="clickgui-module-title"></h2>
+                    <div class="clickgui-module-edit__control">
+                        <label class="clickgui-switch" id="clickgui-module-toggle-wrap">
+                            <span>Off</span>
+                            <input class="clickgui-switch__input" id="clickgui-module-toggle" type="checkbox" role="switch" />
+                            <span>On</span>
+                        </label>
+                        <button id="clickgui-module-apply" type="button" hidden>Apply</button>
+                    </div>
+                </div>
+                <p class="clickgui-module-edit__description" id="clickgui-module-description"></p>
+                <div class="clickgui-module-edit__keybind">
+                    <label class="clickgui-module-edit__keybind-label" for="clickgui-module-keybind">KeyBind</label>
+                    <input
+                        class="dialog__input clickgui-module-edit__keybind-input"
+                        id="clickgui-module-keybind"
+                        type="text"
+                        placeholder="Press keys"
+                        readonly
+                    />
+                    <div class="clickgui-module-edit__keybind-actions">
+                        <button id="clickgui-module-confirm" type="button">Confirm</button>
+                        <button id="clickgui-module-clear" type="button">Clear</button>
+                    </div>
+                </div>
+                <p class="dialog__error" id="clickgui-module-keybind-error" role="alert" hidden></p>
             </div>
         </dialog>
         <p id="status" role="status" hidden></p>

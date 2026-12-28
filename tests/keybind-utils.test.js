@@ -1,0 +1,75 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {
+    buildComboLookup,
+    comboFromKeyEvent,
+    formatCombo,
+    isValidCombo,
+    parseStoredBindings,
+    serializeBindings,
+} from '../src/controls/keybind-utils.js'
+
+test('builds canonical combinations from keyboard events', () => {
+    assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+Shift+KeyK')
+    assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }), 'KeyK')
+    assert.equal(comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), null)
+    assert.equal(comboFromKeyEvent({ code: 'KeyZ', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyX']), 'KeyX+KeyZ')
+    assert.equal(comboFromKeyEvent({ code: 'KeyX', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyZ']), 'KeyX+KeyZ')
+})
+
+test('validates and formats combinations', () => {
+    assert.equal(isValidCombo('Ctrl+Shift+KeyK'), true)
+    assert.equal(isValidCombo('Shift+Ctrl+KeyK'), false)
+    assert.equal(isValidCombo('ControlLeft'), false)
+    assert.equal(formatCombo('Ctrl+Shift+KeyK'), 'Ctrl+Shift+K')
+    assert.equal(formatCombo('Alt+Digit1'), 'Alt+1')
+    assert.equal(formatCombo('Space'), 'Space')
+    assert.equal(formatCombo('Ctrl+ArrowUp'), 'Ctrl+Up')
+    assert.equal(formatCombo('KeyX+KeyZ'), 'X+Z')
+    assert.equal(formatCombo('Ctrl+KeyX+KeyZ'), 'Ctrl+X+Z')
+    assert.equal(isValidCombo('KeyZ+KeyX'), false)
+    assert.equal(isValidCombo('KeyX+KeyX'), false)
+})
+
+test('keeps only valid known bindings when parsing storage', () => {
+    const validIds = new Set(['sun', 'shadow'])
+    const raw = JSON.stringify({
+        sun: 'Ctrl+KeyS',
+        shadow: 'Shift+KeyH',
+        missing: 'KeyX',
+        broken: 'Shift+Ctrl+KeyB',
+    })
+
+    assert.deepEqual(
+        parseStoredBindings(raw, validIds),
+        new Map([
+            ['sun', 'Ctrl+KeyS'],
+            ['shadow', 'Shift+KeyH'],
+        ]),
+    )
+    assert.equal(parseStoredBindings('not json', validIds).size, 0)
+    assert.equal(parseStoredBindings('[]', validIds).size, 0)
+})
+
+test('round-trips bindings through serialized storage', () => {
+    const bindings = new Map([
+        ['sun', 'Ctrl+KeyS'],
+        ['shadow', 'Ctrl+KeyS'],
+    ])
+    const raw = serializeBindings(bindings)
+
+    assert.deepEqual(JSON.parse(raw), { sun: 'Ctrl+KeyS', shadow: 'Ctrl+KeyS' })
+    assert.deepEqual(parseStoredBindings(raw, new Set(['sun', 'shadow'])), bindings)
+})
+
+test('groups duplicated combinations so every bound module can trigger', () => {
+    const bindings = new Map([
+        ['sun', 'Ctrl+KeyS'],
+        ['shadow', 'Ctrl+KeyS'],
+        ['role', 'KeyR'],
+    ])
+    const lookup = buildComboLookup(bindings, new Set(['sun', 'shadow', 'role']))
+
+    assert.deepEqual([...lookup.get('Ctrl+KeyS')], ['sun', 'shadow'])
+    assert.deepEqual([...lookup.get('KeyR')], ['role'])
+})

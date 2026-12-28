@@ -1,15 +1,16 @@
+import createClickGuiModules from '../controls/clickgui-modules.js'
+import setupKeybinds from '../controls/keybinds.js'
+import setupClickGuiModuleDialog from './dialog-clickgui-module.js'
+
 const dialog = document.getElementById('dialog-clickgui')
 const openButton = document.getElementById('clickgui-button')
-const sunButton = document.getElementById('clickgui-sun')
 const roleButton = document.getElementById('clickgui-role')
 const roleWarning = document.getElementById('clickgui-role-warning')
 const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
-const redstoneLampButton = document.getElementById('clickgui-redstone-lamp')
 const fpsReducerButton = document.getElementById('clickgui-fps-reducer')
-const solarPanelButton = document.getElementById('clickgui-solar-panel')
 const shadowButton = document.getElementById('clickgui-shadow')
-const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
+const moduleButtons = document.querySelectorAll('.clickgui-module[data-module-id]')
 
 /**
  * Connect the top-right ClickGUI button and the module panels.
@@ -26,22 +27,36 @@ const lightDirectionButtons = document.querySelectorAll('[data-light-direction]'
 const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer, setShadows) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
-    sun.subscribe(state => {
-        sunButton.setAttribute('aria-pressed', String(state.enabled))
+    const modules = createClickGuiModules({
+        sun,
+        lamps,
+        solarPanel,
+        setRoleVisible,
+        applyLightDirection,
+        setFpsReducer,
+        setShadows,
+        roleVisible: roleButton.getAttribute('aria-pressed') === 'true',
+        fpsReducerEnabled: fpsReducerButton.getAttribute('aria-pressed') === 'true',
+        shadowsEnabled: shadowButton.getAttribute('aria-pressed') === 'true',
     })
-    sunButton.addEventListener('click', () => sun.setEnabled(!sun.enabled))
 
-    lamps.subscribe(state => {
-        redstoneLampButton.setAttribute('aria-pressed', String(state.lit))
+    for (const button of moduleButtons) {
+        const module = modules.get(button.dataset.moduleId)
+        if (!module) continue
+        button.addEventListener('click', () => modules.trigger(module))
+    }
+
+    modules.subscribe(() => {
+        for (const button of moduleButtons) {
+            const module = modules.get(button.dataset.moduleId)
+            if (!module || module.type !== 'toggle') continue
+            button.setAttribute('aria-pressed', String(module.getEnabled()))
+        }
     })
 
-    solarPanel.subscribe(panel => {
-        solarPanelButton.setAttribute('aria-pressed', String(panel.enabled))
-    })
+    const keybinds = setupKeybinds(modules)
+    setupClickGuiModuleDialog(modules, keybinds)
 
-    let roleVisible = true
-    let fpsReducerEnabled = fpsReducerButton.getAttribute('aria-pressed') === 'true'
-    let shadowsEnabled = shadowButton.getAttribute('aria-pressed') === 'true'
     let roleHovered = false
     let roleFocused = false
     let warningPinned = false
@@ -49,33 +64,6 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
     const syncTooltip = () => {
         roleTooltip.hidden = roleWarning.hidden || !(roleHovered || roleFocused || warningPinned)
     }
-
-    roleButton.addEventListener('click', () => {
-        roleVisible = !roleVisible
-        roleButton.setAttribute('aria-pressed', String(roleVisible))
-        setRoleVisible(roleVisible)
-    })
-
-    redstoneLampButton.addEventListener('click', () => {
-        solarPanel.setEnabled(false)
-        lamps.setLit(!lamps.lit)
-    })
-
-    solarPanelButton.addEventListener('click', () => {
-        solarPanel.setEnabled(!solarPanel.enabled)
-    })
-
-    fpsReducerButton.addEventListener('click', () => {
-        fpsReducerEnabled = !fpsReducerEnabled
-        fpsReducerButton.setAttribute('aria-pressed', String(fpsReducerEnabled))
-        setFpsReducer(fpsReducerEnabled)
-    })
-
-    shadowButton.addEventListener('click', () => {
-        shadowsEnabled = !shadowsEnabled
-        shadowButton.setAttribute('aria-pressed', String(shadowsEnabled))
-        setShadows(shadowsEnabled)
-    })
 
     roleWrap.addEventListener('mouseenter', () => {
         roleHovered = true
@@ -114,12 +102,6 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
         roleFocused = false
         syncTooltip()
     })
-
-    for (const button of lightDirectionButtons) {
-        button.addEventListener('click', () => {
-            applyLightDirection(button.dataset.lightDirection)
-        })
-    }
 
     syncTooltip()
 
