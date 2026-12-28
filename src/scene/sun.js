@@ -1,6 +1,6 @@
 import { Color, DirectionalLight } from 'three'
-import { SUN_INTENSITY, sunLightFactor } from './sun-state.js'
-import TICKS_PER_DAY from './time-cycle.js'
+import { SUN_INTENSITY, sunLightFactor } from '../state/sun-state.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 const SUN_DISTANCE = 100
 const SUN_DAY_COLOR = new Color(0xffffff)

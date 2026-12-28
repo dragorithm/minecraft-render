@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import SunState, { sunLightFactor } from '../src/sun-state.js'
+import SunState, { sunLightFactor } from '../src/state/sun-state.js'
 
 test('starts enabled at tick zero and calls subscribers immediately', () => {
     const sun = new SunState()

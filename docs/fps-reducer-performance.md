@@ -19,7 +19,7 @@ behaviour on a hardware GPU must be measured separately; this document does not 
 
 ## How FPSReducer Works
 
-FPSReducer is implemented by `RenderScheduler` in [`src/render-scheduler.js`](../src/render-scheduler.js).
+FPSReducer is implemented by `RenderScheduler` in [`src/viewer/render-scheduler.js`](../src/viewer/render-scheduler.js).
 
 - **Enabled:** `viewer.renderPaused = true` stops skinview3d's continuous `requestAnimationFrame` render loop. Camera, rotation, sunlight,
   redstone-lamp, role-visibility, skin, resize and texture-load changes call `requestRender()`. Multiple requests in one task are coalesced

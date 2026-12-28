@@ -1,5 +1,5 @@
 import { Spherical } from 'three'
-import openEditor from './dialog-editor.js'
+import openEditor from '../ui/dialog-editor.js'
 
 const yawValue = document.getElementById('yaw')
 const pitchValue = document.getElementById('pitch')

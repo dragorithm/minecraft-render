@@ -1,5 +1,5 @@
 import { Sky } from 'three/addons/objects/Sky.js'
-import TICKS_PER_DAY from './time-cycle.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 const SKY_SCALE = 450000
 const SKY_EXPOSURE = 1

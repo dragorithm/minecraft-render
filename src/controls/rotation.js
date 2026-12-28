@@ -1,4 +1,4 @@
-import openEditor from './dialog-editor.js'
+import openEditor from '../ui/dialog-editor.js'
 
 const DEFAULT_ROTATION = Math.PI / 2
 

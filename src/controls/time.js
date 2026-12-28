@@ -1,5 +1,5 @@
-import openEditor from './dialog-editor.js'
-import TICKS_PER_DAY from './time-cycle.js'
+import openEditor from '../ui/dialog-editor.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 const TICKS_PER_HALF_DAY = TICKS_PER_DAY / 2
 const TIME_STEP = 100

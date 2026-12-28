@@ -1,7 +1,7 @@
 import { Color, HemisphereLight, Mesh, MeshStandardMaterial, NearestFilter, PlaneGeometry, RepeatWrapping, TextureLoader } from 'three'
-import { SUN_INTENSITY, sunLightFactor } from './sun-state.js'
-import TICKS_PER_DAY from './time-cycle.js'
-import grassTop from '../assets/grass_top.png'
+import { SUN_INTENSITY, sunLightFactor } from '../state/sun-state.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
+import grassTop from '../../assets/grass_top.png'
 
 const FLOOR_SIZE = 1024
 export const FLOOR_Y = -32

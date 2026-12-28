@@ -1,8 +1,8 @@
 import { BoxGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, NearestFilter, PointLight, TextureLoader } from 'three'
-import redstoneLamp from '../assets/redstone_lamp.png'
-import redstoneLampOn from '../assets/redstone_lamp_on.png'
+import redstoneLamp from '../../assets/redstone_lamp.png'
+import redstoneLampOn from '../../assets/redstone_lamp_on.png'
 import { FLOOR_Y } from './floor.js'
-import TICKS_PER_DAY from './time-cycle.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 const LAMP_SIZE = 16
 const LAMP_GRID_SIZE = 3

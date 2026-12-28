@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import RenderScheduler from '../src/render-scheduler.js'
+import RenderScheduler from '../src/viewer/render-scheduler.js'
 
 const FakeViewer = function () {
     this.renderPaused = false

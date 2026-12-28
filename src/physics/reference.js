@@ -1,8 +1,8 @@
 import { cosineHemisphereSample, diffuseRadiance, directIrradiance } from './brdf.js'
 import { addColor, greenSpill, multiplyColor, scaleColor, zeroColor } from './color.js'
 import { add, scale } from './math.js'
-import { sunLightFactor } from '../sun-state.js'
-import TICKS_PER_DAY from '../time-cycle.js'
+import { sunLightFactor } from '../state/sun-state.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 export { TICKS_PER_DAY }
 export const METERS_PER_UNIT = 1.8 / 32

@@ -74,7 +74,7 @@ skin albedo of `(0.5, 0.5, 0.5)`; the model accepts any skin albedo as an input.
 
 The grass texture is physically very saturated: green reflectance is about $0.80$, while red and blue are below $0.04$. This is much greener
 than ordinary grass and is the main reason the reference model produces strong green colour spill. The viewer's `FLOOR_COLOR = 0x555555` in
-`src/floor.js` is a display tint, not a measured physical albedo. It is not used by the reference model.
+`src/scene/floor.js` is a display tint, not a measured physical albedo. It is not used by the reference model.
 
 ### Diffuse reflection and indirect lighting
 
