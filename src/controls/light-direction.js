@@ -45,6 +45,7 @@ const topLightingPitch = 20
 const underLightingPitch = -20
 
 const frontLightingTick = parseTimeToTick('06:30')
+const sideLightingTick = parseTimeToTick('07:55')
 const backlightingTick = parseTimeToTick('17:30')
 
 const sunElevationDegrees = tick => {
@@ -63,7 +64,7 @@ const backlightingPitch = sunElevationDegrees(backlightingTick) + shadowVisibili
 export const LIGHT_DIRECTIONS = new Map([
     ['FrontLighting', new LightDirectionPreset(shadowVisibilityYaw, frontLightingPitch, frontLightingTick, 0)],
     ['Front-SideLighting', new LightDirectionPreset(0, 0, parseTimeToTick('09:00'), 45)],
-    ['SideLighting', new LightDirectionPreset(shadowVisibilityYaw, frontLightingPitch, frontLightingTick, 90)],
+    ['SideLighting', new LightDirectionPreset(90, frontLightingPitch, sideLightingTick, 45)],
     ['Backlighting', new LightDirectionPreset(widerShadowVisibilityYaw, backlightingPitch, backlightingTick, 0)],
     ['TopLighting', new LightDirectionPreset(0, topLightingPitch, parseTimeToTick('12:00'), 0)],
     ['UnderLighting', new LightDirectionPreset(0, underLightingPitch, parseTimeToTick('00:00'), 0)],

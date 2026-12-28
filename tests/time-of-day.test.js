@@ -47,10 +47,10 @@ test('lighting-direction presets match their lighting direction semantics', () =
     assert.equal(frontSide.rotationDegrees, 45)
 
     const side = LIGHT_DIRECTIONS.get('SideLighting')
-    assert.equal(formatTime(side.sunTick), '06:30')
-    assert.equal(side.yawDegrees, 20)
+    assert.equal(formatTime(side.sunTick), '07:55')
+    assert.equal(side.yawDegrees, 90)
     assert.ok(Math.abs(side.pitchDegrees - 30) < 1e-9)
-    assert.equal(side.rotationDegrees, 90)
+    assert.equal(side.rotationDegrees, 45)
 
     const back = LIGHT_DIRECTIONS.get('Backlighting')
     assert.equal(formatTime(back.sunTick), '17:30')
