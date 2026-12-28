@@ -1,67 +1,13 @@
 import openEditor from '../ui/dialog-editor.js'
 import TICKS_PER_DAY from '../state/time-cycle.js'
+import { formatTime, tryParseTimeToTick } from '../state/time-of-day.js'
 
 const TICKS_PER_HALF_DAY = TICKS_PER_DAY / 2
 const TIME_STEP = 100
-const MINUTES_PER_DAY = 24 * 60
 
 const timeSlider = document.getElementById('time')
 const timeLabel = document.getElementById('time-label')
 const timeSliderRoot = document.getElementById('time-slider')
-
-/**
- * Convert a tick value into a 24-hour time string.
- *
- * @param {number} tick Tick value within a day.
- * @returns {string} Time formatted as HH:MM.
- */
-const formatTime = tick => {
-    const totalMinutes = Math.round((6 * 60 + (tick / 1000) * 60) % MINUTES_PER_DAY) % MINUTES_PER_DAY
-    const hours = Math.floor(totalMinutes / 60)
-    const minutes = Math.floor(totalMinutes % 60)
-    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
-}
-
-/**
- * Check whether a string contains only digits.
- *
- * @param {string} text Text to check.
- * @returns {boolean} Whether the text is a non-empty run of digits.
- */
-const isDigits = text => {
-    if (text === '') return false
-    for (const char of text) {
-        if (char < '0' || char > '9') return false
-    }
-    return true
-}
-
-/**
- * Parse an edited time into minutes since midnight.
- * Plain digits are treated as minutes; colon input is treated as H:m, with
- * each side up to two digits and either missing side treated as zero.
- *
- * @param {string} value Input value to parse.
- * @returns {number | null} Minutes since midnight, or null when invalid.
- */
-const parseTime = value => {
-    const input = value.trim()
-
-    if (isDigits(input)) return Number(input) % MINUTES_PER_DAY
-
-    const parts = input.split(':')
-    if (parts.length !== 2) return null
-
-    const [hoursText, minutesText] = parts
-    if (hoursText.length > 2 || minutesText.length > 2) return null
-    if ((hoursText !== '' && !isDigits(hoursText)) || (minutesText !== '' && !isDigits(minutesText))) return null
-
-    const hours = hoursText === '' ? 0 : Number(hoursText)
-    const minutes = minutesText === '' ? 0 : Number(minutesText)
-    if (hours >= 24 || minutes >= 60) return null
-
-    return hours * 60 + minutes
-}
 
 /**
  * Connect the time slider to the shared sun state.
@@ -137,11 +83,10 @@ const setupTime = sun => {
             value: timeLabel.textContent,
             label: 'Edit time',
             onCommit: value => {
-                const minutes = parseTime(value)
-                if (minutes === null) return 'Enter H:m or minutes'
+                const tick = tryParseTimeToTick(value)
+                if (tick === null) return 'Enter H:m or minutes'
 
-                const tick = ((minutes - 6 * 60 + MINUTES_PER_DAY) % MINUTES_PER_DAY) * (1000 / 60)
-                updateTime(Math.round(tick))
+                updateTime(tick)
             },
         })
     })
