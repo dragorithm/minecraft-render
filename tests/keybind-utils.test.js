@@ -4,6 +4,7 @@ import {
     buildComboLookup,
     comboFromKeyEvent,
     formatCombo,
+    applyDefaultBindings,
     isValidCombo,
     parseStoredBindings,
     serializeBindings,
@@ -68,8 +69,39 @@ test('groups duplicated combinations so every bound module can trigger', () => {
         ['shadow', 'Ctrl+KeyS'],
         ['role', 'KeyR'],
     ])
-    const lookup = buildComboLookup(bindings, new Set(['sun', 'shadow', 'role']))
+    const lookup = buildComboLookup(bindings)
 
     assert.deepEqual([...lookup.get('Ctrl+KeyS')], ['sun', 'shadow'])
     assert.deepEqual([...lookup.get('KeyR')], ['role'])
+})
+
+test('applies each module default binding only once', () => {
+    const defaults = { overlay: 'KeyH' }
+
+    const first = applyDefaultBindings(new Map(), defaults, new Set())
+    assert.deepEqual(first.bindings, new Map([['overlay', 'KeyH']]))
+    assert.equal(first.changed, true)
+
+    const cleared = applyDefaultBindings(new Map(), defaults, first.seededIds)
+    assert.equal(cleared.bindings.size, 0)
+    assert.equal(cleared.changed, false)
+})
+
+test('keeps an explicit binding instead of replacing it with the default', () => {
+    const result = applyDefaultBindings(new Map([['overlay', 'KeyV']]), { overlay: 'KeyH' }, new Set())
+
+    assert.deepEqual(result.bindings, new Map([['overlay', 'KeyV']]))
+    assert.equal(result.changed, true)
+})
+
+test('trusts programmatic default bindings without validating them', () => {
+    const result = applyDefaultBindings(new Map(), { overlay: 'Invalid' }, new Set())
+
+    assert.deepEqual(result.bindings, new Map([['overlay', 'Invalid']]))
+})
+
+test('builds the lookup from already validated bindings without rechecking them', () => {
+    const lookup = buildComboLookup(new Map([['overlay', 'Invalid']]))
+
+    assert.deepEqual([...lookup.get('Invalid')], ['overlay'])
 })

@@ -20,9 +20,11 @@ const LIGHT_DIRECTION_DESCRIPTIONS = new Map([
  * @param {(name: string) => void} options.applyLightDirection Apply a one-shot lighting-direction preset.
  * @param {(enabled: boolean) => void} options.setFpsReducer Toggle on-demand rendering.
  * @param {(enabled: boolean) => void} options.setShadows Toggle cast shadows.
+ * @param {(visible: boolean) => void} options.setOverlayVisible Toggle the main-screen overlays.
  * @param {boolean} options.roleVisible Initial character visibility.
  * @param {boolean} options.fpsReducerEnabled Initial on-demand rendering state.
  * @param {boolean} options.shadowsEnabled Initial cast shadow state.
+ * @param {boolean} options.overlayVisible Initial overlay visibility state.
  * @returns {object} Module registry with lookup, trigger, and subscription helpers.
  */
 const createClickGuiModules = ({
@@ -33,9 +35,11 @@ const createClickGuiModules = ({
     applyLightDirection,
     setFpsReducer,
     setShadows,
+    setOverlayVisible,
     roleVisible,
     fpsReducerEnabled,
     shadowsEnabled,
+    overlayVisible,
 }) => {
     const modules = []
     const byId = new Map()
@@ -45,8 +49,8 @@ const createClickGuiModules = ({
         for (const listener of listeners) listener()
     }
 
-    const addToggle = (id, name, description, getEnabled, setEnabled) => {
-        const module = { id, name, description, type: 'toggle', getEnabled, setEnabled }
+    const addToggle = (id, name, description, getEnabled, setEnabled, defaultBinding) => {
+        const module = { id, name, description, type: 'toggle', getEnabled, setEnabled, defaultBinding }
         modules.push(module)
         byId.set(id, module)
     }
@@ -68,6 +72,18 @@ const createClickGuiModules = ({
         'Automatically turns the RedStoneLamp on when sunlight is dim.',
         () => solarPanel.enabled,
         enabled => solarPanel.setEnabled(enabled),
+    )
+
+    addToggle(
+        'overlay',
+        'Overlay',
+        'Shows or hides the controls and readouts on the main interface.',
+        () => overlayVisible,
+        enabled => {
+            overlayVisible = enabled
+            setOverlayVisible(enabled)
+        },
+        'KeyH',
     )
 
     addToggle(

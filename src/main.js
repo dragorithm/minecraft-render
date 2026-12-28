@@ -106,6 +106,7 @@ const setSkinAvailable = setupClickGui(
         setShadows(enabled)
         requestRender()
     },
+    visible => document.body.classList.toggle('overlay-hidden', !visible),
 )
 
 const applySkin = async source => {

@@ -9,7 +9,7 @@ const createModules = overrides => {
     const sun = new SunState()
     const lamps = new RedstoneLampState()
     const solarPanel = new SolarPanel(sun, lamps, false)
-    const calls = { role: [], fps: [], shadows: [], light: [] }
+    const calls = { role: [], fps: [], shadows: [], light: [], overlay: [] }
 
     const modules = createClickGuiModules({
         sun,
@@ -18,10 +18,12 @@ const createModules = overrides => {
         setRoleVisible: visible => calls.role.push(visible),
         setFpsReducer: enabled => calls.fps.push(enabled),
         setShadows: enabled => calls.shadows.push(enabled),
+        setOverlayVisible: visible => calls.overlay.push(visible),
         applyLightDirection: name => calls.light.push(name),
         roleVisible: true,
         fpsReducerEnabled: true,
         shadowsEnabled: true,
+        overlayVisible: true,
         ...overrides,
     })
 
@@ -66,4 +68,14 @@ test('runs one-shot lighting-direction actions', () => {
     modules.trigger(modules.get('light-direction:SideLighting'))
 
     assert.deepEqual(calls.light, ['SideLighting'])
+})
+
+test('toggles the main-screen overlay state', () => {
+    const { modules, calls } = createModules()
+
+    modules.trigger(modules.get('overlay'))
+
+    assert.deepEqual(calls.overlay, [false])
+    assert.equal(modules.get('overlay').getEnabled(), false)
+    assert.equal(modules.get('overlay').defaultBinding, 'KeyH')
 })

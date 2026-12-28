@@ -1,4 +1,4 @@
-import { comboFromKeyEvent, formatCombo, isModifierCode } from '../controls/keybind-utils.js'
+import { comboFromKeyEvent, formatCombo, isModifierCode, isValidCombo } from '../controls/keybind-utils.js'
 
 const dialog = document.getElementById('dialog-clickgui-module')
 const clickGui = document.getElementById('dialog-clickgui')
@@ -16,7 +16,7 @@ const errorText = document.getElementById('clickgui-module-keybind-error')
  * Connect right-clicked ClickGUI modules to their settings dialog.
  *
  * @param {ReturnType<import('../controls/clickgui-modules.js').default>} modules ClickGUI module registry.
- * @param {{ getBinding: (id: string) => string | null, setBinding: (id: string, combo: string) => boolean, clearBinding: (id: string) => boolean }} keybinds Keybind accessors.
+ * @param {{ getBinding: (id: string) => string | null, bind: (id: string, combo: string) => void, clearBinding: (id: string) => boolean }} keybinds Keybind accessors.
  */
 const setupClickGuiModuleDialog = (modules, keybinds) => {
     let currentModule = null
@@ -156,10 +156,11 @@ const setupClickGuiModuleDialog = (modules, keybinds) => {
 
     confirmButton.addEventListener('click', () => {
         if (!currentModule || !draftCombo) return
-        if (!keybinds.setBinding(currentModule.id, draftCombo)) {
+        if (!isValidCombo(draftCombo)) {
             setError('Unable to save this shortcut')
             return
         }
+        keybinds.bind(currentModule.id, draftCombo)
 
         draftCombo = null
         showSavedBinding()

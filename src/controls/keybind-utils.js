@@ -137,17 +137,42 @@ export const serializeBindings = bindings => JSON.stringify(Object.fromEntries(b
 /**
  * Group module IDs by their combination so duplicated shortcuts can trigger together.
  *
+ * Bindings must already be validated at their input boundary.
+ *
  * @param {Map<string, string>} bindings Module ID to combination string.
- * @param {Set<string>} validIds Module IDs that still exist.
  * @returns {Map<string, Set<string>>} Combination to matching module IDs.
  */
-export const buildComboLookup = (bindings, validIds) => {
+export const buildComboLookup = bindings => {
     const lookup = new Map()
     for (const [id, combo] of bindings) {
-        if (!validIds.has(id) || !isValidCombo(combo)) continue
         const ids = lookup.get(combo) ?? new Set()
         ids.add(id)
         lookup.set(combo, ids)
     }
     return lookup
+}
+
+/**
+ * Add trusted default bindings for modules that have not had defaults applied yet.
+ *
+ * Programmatic defaults are assumed to be valid and are not checked here.
+ *
+ * @param {Map<string, string>} bindings Current confirmed bindings.
+ * @param {Record<string, string>} defaults Default combinations keyed by module ID.
+ * @param {Set<string>} seededIds Module IDs whose defaults were already applied.
+ * @returns {{ bindings: Map<string, string>, seededIds: Set<string>, changed: boolean }} Updated bindings and default markers.
+ */
+export const applyDefaultBindings = (bindings, defaults, seededIds) => {
+    const merged = new Map(bindings)
+    const seeded = new Set(seededIds)
+    let changed = false
+
+    for (const [id, combo] of Object.entries(defaults)) {
+        if (seeded.has(id)) continue
+        if (!merged.has(id)) merged.set(id, combo)
+        seeded.add(id)
+        changed = true
+    }
+
+    return { bindings: merged, seededIds: seeded, changed }
 }

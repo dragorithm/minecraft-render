@@ -91,3 +91,12 @@ button {
     gap: var(--ui-space-sm);
     font-size: var(--ui-font-md);
 }
+
+/* Hide the main-screen controls and readouts while the Overlay module is off. */
+body.overlay-hidden #angles,
+body.overlay-hidden #status,
+body.overlay-hidden #top-actions,
+body.overlay-hidden #toolbar,
+body.overlay-hidden #rotation-control {
+    display: none;
+}

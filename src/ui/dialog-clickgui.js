@@ -10,6 +10,7 @@ const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
 const fpsReducerButton = document.getElementById('clickgui-fps-reducer')
 const shadowButton = document.getElementById('clickgui-shadow')
+const overlayButton = document.getElementById('clickgui-overlay')
 const moduleButtons = document.querySelectorAll('.clickgui-module[data-module-id]')
 
 /**
@@ -22,9 +23,10 @@ const moduleButtons = document.querySelectorAll('.clickgui-module[data-module-id
  * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
  * @param {(enabled: boolean) => void} setFpsReducer Toggle on-demand rendering.
  * @param {(enabled: boolean) => void} setShadows Toggle cast shadows.
+ * @param {(visible: boolean) => void} setOverlayVisible Toggle the main-screen overlays.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer, setShadows) => {
+const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer, setShadows, setOverlayVisible) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     const modules = createClickGuiModules({
@@ -35,9 +37,11 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
         applyLightDirection,
         setFpsReducer,
         setShadows,
+        setOverlayVisible,
         roleVisible: roleButton.getAttribute('aria-pressed') === 'true',
         fpsReducerEnabled: fpsReducerButton.getAttribute('aria-pressed') === 'true',
         shadowsEnabled: shadowButton.getAttribute('aria-pressed') === 'true',
+        overlayVisible: overlayButton.getAttribute('aria-pressed') === 'true',
     })
 
     for (const button of moduleButtons) {
