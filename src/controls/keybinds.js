@@ -18,33 +18,57 @@ const setupKeybinds = modules => {
         modules.modules.filter(module => module.defaultBinding).map(module => [module.id, module.defaultBinding]),
     )
 
-    const persistSeededDefaults = seededIds => {
+    const persistSeededDefaults = seededDefaults => {
         try {
-            window.localStorage.setItem(SEEDED_DEFAULTS_KEY, JSON.stringify([...seededIds]))
+            window.localStorage.setItem(SEEDED_DEFAULTS_KEY, JSON.stringify(Object.fromEntries(seededDefaults)))
         } catch {
             // Storage can be unavailable in private browsing; defaults still work in memory.
         }
     }
 
+    const readSeededDefaults = raw => {
+        const seededDefaults = new Map()
+        if (!raw) return seededDefaults
+
+        let stored
+        try {
+            stored = JSON.parse(raw)
+        } catch {
+            return seededDefaults
+        }
+
+        if (Array.isArray(stored)) {
+            for (const id of stored) {
+                if (typeof id !== 'string') continue
+                // ClickGUI was previously seeded with an invalid ShiftRight binding.
+                seededDefaults.set(id, id === 'clickgui' ? 'ShiftRight' : (defaultBindings[id] ?? ''))
+            }
+        } else if (stored && typeof stored === 'object') {
+            for (const [id, combo] of Object.entries(stored)) {
+                if (typeof combo === 'string') seededDefaults.set(id, combo)
+            }
+        }
+        return seededDefaults
+    }
+
     const load = () => {
         let stored = new Map()
-        let seededIds = new Set()
+        let seededDefaults = new Map()
         try {
             stored = parseStoredBindings(window.localStorage.getItem(STORAGE_KEY), validIds)
-            const storedSeeded = JSON.parse(window.localStorage.getItem(SEEDED_DEFAULTS_KEY) ?? '[]')
-            if (Array.isArray(storedSeeded)) seededIds = new Set(storedSeeded.filter(id => typeof id === 'string'))
+            seededDefaults = readSeededDefaults(window.localStorage.getItem(SEEDED_DEFAULTS_KEY))
         } catch {
             // Fall back to in-memory defaults when storage is unavailable.
         }
 
-        const result = applyDefaultBindings(stored, defaultBindings, seededIds)
+        const result = applyDefaultBindings(stored, defaultBindings, seededDefaults)
         if (result.changed) {
             try {
                 window.localStorage.setItem(STORAGE_KEY, serializeBindings(result.bindings))
             } catch {
                 // Storage can be unavailable in private browsing; keep the in-memory binding.
             }
-            persistSeededDefaults(result.seededIds)
+            persistSeededDefaults(result.seededDefaults)
         }
         return result.bindings
     }

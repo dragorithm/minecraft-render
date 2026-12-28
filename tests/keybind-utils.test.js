@@ -117,24 +117,38 @@ test('expands legacy generic modifiers to both side-specific variants', () => {
 test('applies each module default binding only once', () => {
     const defaults = { overlay: 'KeyH' }
 
-    const first = applyDefaultBindings(new Map(), defaults, new Set())
+    const first = applyDefaultBindings(new Map(), defaults, new Map())
     assert.deepEqual(first.bindings, new Map([['overlay', 'KeyH']]))
     assert.equal(first.changed, true)
 
-    const cleared = applyDefaultBindings(new Map(), defaults, first.seededIds)
+    const cleared = applyDefaultBindings(new Map(), defaults, first.seededDefaults)
     assert.equal(cleared.bindings.size, 0)
     assert.equal(cleared.changed, false)
 })
 
 test('keeps an explicit binding instead of replacing it with the default', () => {
-    const result = applyDefaultBindings(new Map([['overlay', 'KeyV']]), { overlay: 'KeyH' }, new Set())
+    const result = applyDefaultBindings(new Map([['overlay', 'KeyV']]), { overlay: 'KeyH' }, new Map())
 
     assert.deepEqual(result.bindings, new Map([['overlay', 'KeyV']]))
     assert.equal(result.changed, true)
 })
 
+test('applies a changed default when the module has no explicit binding', () => {
+    const result = applyDefaultBindings(new Map(), { clickgui: 'RShift' }, new Map([['clickgui', 'ShiftRight']]))
+
+    assert.deepEqual(result.bindings, new Map([['clickgui', 'RShift']]))
+    assert.equal(result.changed, true)
+})
+
+test('does not replace an explicit binding when the default changes', () => {
+    const result = applyDefaultBindings(new Map([['clickgui', 'KeyV']]), { clickgui: 'RShift' }, new Map([['clickgui', 'ShiftRight']]))
+
+    assert.deepEqual(result.bindings, new Map([['clickgui', 'KeyV']]))
+    assert.equal(result.changed, true)
+})
+
 test('trusts programmatic default bindings without validating them', () => {
-    const result = applyDefaultBindings(new Map(), { overlay: 'Invalid' }, new Set())
+    const result = applyDefaultBindings(new Map(), { overlay: 'Invalid' }, new Map())
 
     assert.deepEqual(result.bindings, new Map([['overlay', 'Invalid']]))
 })

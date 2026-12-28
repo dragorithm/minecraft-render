@@ -196,26 +196,27 @@ export const buildComboLookup = bindings => {
 }
 
 /**
- * Add trusted default bindings for modules that have not had defaults applied yet.
+ * Add trusted default bindings for modules whose current default has not been applied.
  *
  * Programmatic defaults are assumed to be valid and are not checked here.
+ * A module whose default changed gets the new default when it has no explicit binding.
  *
  * @param {Map<string, string>} bindings Current confirmed bindings.
  * @param {Record<string, string>} defaults Default combinations keyed by module ID.
- * @param {Set<string>} seededIds Module IDs whose defaults were already applied.
- * @returns {{ bindings: Map<string, string>, seededIds: Set<string>, changed: boolean }} Updated bindings and default markers.
+ * @param {Map<string, string>} seededDefaults Default combinations already applied, keyed by module ID.
+ * @returns {{ bindings: Map<string, string>, seededDefaults: Map<string, string>, changed: boolean }} Updated bindings and default markers.
  */
-export const applyDefaultBindings = (bindings, defaults, seededIds) => {
+export const applyDefaultBindings = (bindings, defaults, seededDefaults) => {
     const merged = new Map(bindings)
-    const seeded = new Set(seededIds)
+    const seeded = new Map(seededDefaults)
     let changed = false
 
     for (const [id, combo] of Object.entries(defaults)) {
-        if (seeded.has(id)) continue
+        if (seeded.get(id) === combo) continue
         if (!merged.has(id)) merged.set(id, combo)
-        seeded.add(id)
+        seeded.set(id, combo)
         changed = true
     }
 
-    return { bindings: merged, seededIds: seeded, changed }
+    return { bindings: merged, seededDefaults: seeded, changed }
 }
