@@ -6,12 +6,14 @@ import setupDownload from './viewer/download.js'
 import setupFloor from './scene/floor.js'
 import { applyLightDirection } from './controls/light-direction.js'
 import setupRedstoneLamps from './scene/redstone-lamps.js'
+import SolarPanel from './controls/solar-panel.js'
 import RenderScheduler from './viewer/render-scheduler.js'
 import setupRotation from './controls/rotation.js'
 import drawSkin, { setSkinSource } from './skin/skin.js'
 import setupSkinDialog from './skin/dialog-skin.js'
 import setupSky from './scene/sky.js'
 import setupSun from './scene/sun.js'
+import RedstoneLampState from './state/redstone-lamp-state.js'
 import SunState from './state/sun-state.js'
 import setupTime from './controls/time.js'
 
@@ -64,14 +66,22 @@ if (renderSkin3D) {
 setupSun(renderSkin3D?.scene, sun)
 setupSky(renderSkin3D?.scene, sun)
 setupFloor(renderSkin3D?.scene, sun, requestRender)
-const setRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun, requestRender)
+const applyRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun, requestRender)
 const setTime = setupTime(sun)
 sun.subscribe(requestRender)
+const redstoneLamps = new RedstoneLampState()
+redstoneLamps.subscribe(state => {
+    applyRedstoneLamps(state.lit)
+    requestRender()
+})
+const solarPanel = new SolarPanel(sun, redstoneLamps)
 setupDownload()
 const setRotation = setupRotation(renderSkin3D, requestRender)
 
 const setSkinAvailable = setupClickGui(
     sun,
+    redstoneLamps,
+    solarPanel,
     visible => {
         if (renderSkin3D) {
             renderSkin3D.playerWrapper.visible = visible
@@ -87,10 +97,6 @@ const setSkinAvailable = setupClickGui(
             setRotation,
             setUnderLight: enabled => sun.setUnderLight(enabled),
         }),
-    lit => {
-        setRedstoneLamps(lit)
-        requestRender()
-    },
     enabled => renderScheduler?.setEnabled(enabled),
 )
 

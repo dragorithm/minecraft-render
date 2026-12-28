@@ -16,7 +16,7 @@ const LAMP_DAY_SCALE = 0.3
  * Add a 3 x 3 grid of redstone lamp blocks on the grass under the character.
  *
  * @param {import('three').Scene | null} scene Scene to add the lamps to. Pass null in 2D fallback mode.
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
  * @param {() => void} onTextureLoad Schedule a render after a lamp texture loads.
  * @returns {(lit: boolean) => void} Function that toggles the lamp textures and lights.
  */

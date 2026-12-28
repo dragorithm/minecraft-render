@@ -7,19 +7,21 @@ const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
 const redstoneLampButton = document.getElementById('clickgui-redstone-lamp')
 const fpsReducerButton = document.getElementById('clickgui-fps-reducer')
+const solarPanelButton = document.getElementById('clickgui-solar-panel')
 const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
 
 /**
  * Connect the top-right ClickGUI button and the module panels.
  *
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/redstone-lamp-state.js').default} lamps Shared redstone lamp state.
+ * @param {import('../controls/solar-panel.js').default} solarPanel Solar panel controller.
  * @param {(visible: boolean) => void} setRoleVisible Toggle the character visibility.
  * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
- * @param {(lit: boolean) => void} setRedstoneLamps Toggle the redstone lamps.
  * @param {(enabled: boolean) => void} setFpsReducer Toggle on-demand rendering.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamps, setFpsReducer) => {
+const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     sun.subscribe(state => {
@@ -27,8 +29,15 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamp
     })
     sunButton.addEventListener('click', () => sun.setEnabled(!sun.enabled))
 
+    lamps.subscribe(state => {
+        redstoneLampButton.setAttribute('aria-pressed', String(state.lit))
+    })
+
+    solarPanel.subscribe(panel => {
+        solarPanelButton.setAttribute('aria-pressed', String(panel.enabled))
+    })
+
     let roleVisible = true
-    let redstoneLampsLit = false
     let fpsReducerEnabled = fpsReducerButton.getAttribute('aria-pressed') === 'true'
     let roleHovered = false
     let roleFocused = false
@@ -45,9 +54,12 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamp
     })
 
     redstoneLampButton.addEventListener('click', () => {
-        redstoneLampsLit = !redstoneLampsLit
-        redstoneLampButton.setAttribute('aria-pressed', String(redstoneLampsLit))
-        setRedstoneLamps(redstoneLampsLit)
+        solarPanel.setEnabled(false)
+        lamps.setLit(!lamps.lit)
+    })
+
+    solarPanelButton.addEventListener('click', () => {
+        solarPanel.setEnabled(!solarPanel.enabled)
     })
 
     fpsReducerButton.addEventListener('click', () => {

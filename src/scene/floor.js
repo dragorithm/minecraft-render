@@ -33,7 +33,7 @@ const GRASS_BOUNCE_COLOR = new Color(
  * Add a grass floor and its ground bounce light below the player.
  *
  * @param {import('three').Scene | null} scene Scene to add the floor to. Pass null in 2D fallback mode.
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
  * @param {() => void} onTextureLoad Schedule a render after the floor texture loads.
  */
 const setupFloor = (scene, sun, onTextureLoad = () => {}) => {

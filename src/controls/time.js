@@ -66,7 +66,7 @@ const parseTime = value => {
 /**
  * Connect the time slider to the shared sun state.
  *
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
  * @returns {(tick: number) => void} Function that sets the time by tick.
  */
 const setupTime = sun => {

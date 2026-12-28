@@ -8,7 +8,7 @@ const SKY_EXPOSURE = 1
  * Add the sky to the scene and keep it in sync with the shared sun state.
  *
  * @param {import('three').Scene | null} scene Scene to add the sky to. Pass null in 2D fallback mode.
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
  */
 const setupSky = (scene, sun) => {
     if (!scene) return

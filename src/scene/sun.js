@@ -14,7 +14,7 @@ const UNDER_LIGHT_COLOR = 0xffe6cc
  * Add the sun light to the scene and keep it in sync with the shared sun state.
  *
  * @param {import('three').Scene | null} scene Scene to add the sun light to. Pass null in 2D fallback mode.
- * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {import('../state/sun-state.js').default} sun Shared sun state.
  */
 const setupSun = (scene, sun) => {
     if (!scene) return
