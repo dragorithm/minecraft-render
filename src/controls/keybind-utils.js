@@ -1,6 +1,31 @@
-const MODIFIERS = ['Ctrl', 'Alt', 'Shift', 'Meta']
-
+const MODIFIER_ORDER = ['Ctrl', 'LCtrl', 'RCtrl', 'Alt', 'LAlt', 'RAlt', 'Shift', 'LShift', 'RShift', 'Meta', 'LMeta', 'RMeta']
+const MODIFIER_LABELS = new Map([
+    ['Ctrl', 'Ctrl'],
+    ['LCtrl', 'LeftCtrl'],
+    ['RCtrl', 'RightCtrl'],
+    ['Alt', 'Alt'],
+    ['LAlt', 'LeftAlt'],
+    ['RAlt', 'RightAlt'],
+    ['Shift', 'Shift'],
+    ['LShift', 'LeftShift'],
+    ['RShift', 'RightShift'],
+    ['Meta', 'Meta'],
+    ['LMeta', 'LeftMeta'],
+    ['RMeta', 'RightMeta'],
+])
+const SIDE_VARIANTS = new Map([
+    ['Ctrl', ['LCtrl', 'RCtrl']],
+    ['Alt', ['LAlt', 'RAlt']],
+    ['Shift', ['LShift', 'RShift']],
+    ['Meta', ['LMeta', 'RMeta']],
+])
 const MODIFIER_CODES = new Set(['ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'ShiftLeft', 'ShiftRight', 'MetaLeft', 'MetaRight'])
+const MODIFIER_SIDES = [
+    { flag: 'ctrlKey', generic: 'Ctrl', leftCode: 'ControlLeft', leftToken: 'LCtrl', rightCode: 'ControlRight', rightToken: 'RCtrl' },
+    { flag: 'altKey', generic: 'Alt', leftCode: 'AltLeft', leftToken: 'LAlt', rightCode: 'AltRight', rightToken: 'RAlt' },
+    { flag: 'shiftKey', generic: 'Shift', leftCode: 'ShiftLeft', leftToken: 'LShift', rightCode: 'ShiftRight', rightToken: 'RShift' },
+    { flag: 'metaKey', generic: 'Meta', leftCode: 'MetaLeft', leftToken: 'LMeta', rightCode: 'MetaRight', rightToken: 'RMeta' },
+]
 
 const KEY_LABELS = new Map([
     ['Space', 'Space'],
@@ -30,6 +55,8 @@ const KEY_LABELS = new Map([
  */
 export const isModifierCode = code => MODIFIER_CODES.has(code)
 
+const isModifierToken = token => MODIFIER_LABELS.has(token)
+
 /**
  * Build the canonical combination string for a keyboard event.
  *
@@ -40,16 +67,21 @@ export const isModifierCode = code => MODIFIER_CODES.has(code)
 export const comboFromKeyEvent = (event, heldCodes = []) => {
     if (!event.code) return null
 
-    const keys = new Set([...heldCodes].filter(code => !isModifierCode(code)))
-    if (!isModifierCode(event.code)) keys.add(event.code)
-    const sortedKeys = [...keys].sort()
+    const held = new Set(heldCodes)
+    if (!isModifierCode(event.code)) held.add(event.code)
 
+    const keys = [...held].filter(code => !isModifierCode(code)).sort()
     const parts = []
-    if (event.ctrlKey) parts.push('Ctrl')
-    if (event.altKey) parts.push('Alt')
-    if (event.shiftKey) parts.push('Shift')
-    if (event.metaKey) parts.push('Meta')
-    parts.push(...sortedKeys)
+
+    for (const side of MODIFIER_SIDES) {
+        const leftHeld = held.has(side.leftCode) || event.code === side.leftCode
+        const rightHeld = held.has(side.rightCode) || event.code === side.rightCode
+        if (leftHeld) parts.push(side.leftToken)
+        if (rightHeld) parts.push(side.rightToken)
+        if (event[side.flag] && !leftHeld && !rightHeld) parts.push(side.generic)
+    }
+
+    parts.push(...keys)
     return parts.length === 0 ? null : parts.join('+')
 }
 
@@ -66,13 +98,14 @@ export const isValidCombo = combo => {
     if (tokens.some(token => token === '')) return false
 
     let index = 0
-    for (const modifier of MODIFIERS) {
-        if (tokens[index] !== modifier) continue
-        index += 1
-    }
+    while (index < tokens.length && isModifierToken(tokens[index])) index += 1
+
+    const modifiers = tokens.slice(0, index)
+    const modifierRanks = modifiers.map(modifier => MODIFIER_ORDER.indexOf(modifier))
+    if (modifierRanks.some((rank, rankIndex) => rankIndex > 0 && rank <= modifierRanks[rankIndex - 1])) return false
 
     const keys = tokens.slice(index)
-    if (keys.some(key => MODIFIERS.includes(key) || isModifierCode(key))) return false
+    if (keys.some(key => isModifierToken(key) || isModifierCode(key))) return false
     if (new Set(keys).size !== keys.length) return false
     return [...keys].sort().every((key, keyIndex) => key === keys[keyIndex])
 }
@@ -94,8 +127,8 @@ export const formatCombo = combo => {
     if (!isValidCombo(combo)) return ''
     const tokens = combo.split('+')
     let index = 0
-    while (index < tokens.length && MODIFIERS.includes(tokens[index])) index += 1
-    const modifiers = tokens.slice(0, index)
+    while (index < tokens.length && isModifierToken(tokens[index])) index += 1
+    const modifiers = tokens.slice(0, index).map(modifier => MODIFIER_LABELS.get(modifier) ?? modifier)
     const keys = tokens.slice(index).map(formatKeyCode)
     return [...modifiers, ...keys].join('+')
 }
@@ -143,10 +176,21 @@ export const serializeBindings = bindings => JSON.stringify(Object.fromEntries(b
  */
 export const buildComboLookup = bindings => {
     const lookup = new Map()
+    const expandTokens = tokens => {
+        if (tokens.length === 0) return [[]]
+        const [token, ...rest] = tokens
+        const variants = SIDE_VARIANTS.get(token)
+        const options = variants ? [token, ...variants] : [token]
+        return options.flatMap(option => expandTokens(rest).map(restTokens => [option, ...restTokens]))
+    }
+
     for (const [id, combo] of bindings) {
-        const ids = lookup.get(combo) ?? new Set()
-        ids.add(id)
-        lookup.set(combo, ids)
+        for (const tokens of expandTokens(combo.split('+'))) {
+            const expanded = tokens.join('+')
+            const ids = lookup.get(expanded) ?? new Set()
+            ids.add(id)
+            lookup.set(expanded, ids)
+        }
     }
     return lookup
 }

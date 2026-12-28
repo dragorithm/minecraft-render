@@ -13,11 +13,22 @@ import {
 test('builds canonical combinations from keyboard events', () => {
     assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+Shift+KeyK')
     assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }), 'KeyK')
-    assert.equal(comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), 'Ctrl')
-    assert.equal(comboFromKeyEvent({ code: 'ShiftLeft', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+Shift')
+    assert.equal(comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), 'LCtrl')
+    assert.equal(comboFromKeyEvent({ code: 'ControlRight', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), 'RCtrl')
+    assert.equal(comboFromKeyEvent({ code: 'ShiftLeft', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+LShift')
+    assert.equal(comboFromKeyEvent({ code: 'AltRight', ctrlKey: false, altKey: true, shiftKey: false, metaKey: false }), 'RAlt')
+    assert.equal(comboFromKeyEvent({ code: 'ShiftRight', ctrlKey: false, altKey: false, shiftKey: true, metaKey: false }), 'RShift')
     assert.equal(
         comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }, ['ControlLeft']),
-        'Ctrl',
+        'LCtrl',
+    )
+    assert.equal(
+        comboFromKeyEvent({ code: 'KeyK', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }, ['ControlLeft']),
+        'LCtrl+KeyK',
+    )
+    assert.equal(
+        comboFromKeyEvent({ code: 'KeyK', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }, ['ControlRight']),
+        'RCtrl+KeyK',
     )
     assert.equal(comboFromKeyEvent({ code: 'KeyZ', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyX']), 'KeyX+KeyZ')
     assert.equal(comboFromKeyEvent({ code: 'KeyX', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyZ']), 'KeyX+KeyZ')
@@ -34,8 +45,16 @@ test('validates and formats combinations', () => {
     assert.equal(formatCombo('KeyX+KeyZ'), 'X+Z')
     assert.equal(formatCombo('Ctrl+KeyX+KeyZ'), 'Ctrl+X+Z')
     assert.equal(isValidCombo('Ctrl'), true)
+    assert.equal(isValidCombo('LCtrl'), true)
+    assert.equal(isValidCombo('RCtrl+KeyK'), true)
+    assert.equal(isValidCombo('LAlt+KeyK'), true)
+    assert.equal(isValidCombo('RShift'), true)
     assert.equal(isValidCombo('Ctrl+Shift'), true)
     assert.equal(formatCombo('Ctrl'), 'Ctrl')
+    assert.equal(formatCombo('LCtrl'), 'LeftCtrl')
+    assert.equal(formatCombo('RCtrl+KeyK'), 'RightCtrl+K')
+    assert.equal(formatCombo('LAlt+KeyK'), 'LeftAlt+K')
+    assert.equal(formatCombo('RShift+KeyK'), 'RightShift+K')
     assert.equal(formatCombo('Ctrl+Shift'), 'Ctrl+Shift')
     assert.equal(isValidCombo('KeyZ+KeyX'), false)
     assert.equal(isValidCombo('KeyX+KeyX'), false)
@@ -81,7 +100,18 @@ test('groups duplicated combinations so every bound module can trigger', () => {
     const lookup = buildComboLookup(bindings)
 
     assert.deepEqual([...lookup.get('Ctrl+KeyS')], ['sun', 'shadow'])
+    assert.deepEqual([...lookup.get('LCtrl+KeyS')], ['sun', 'shadow'])
+    assert.deepEqual([...lookup.get('RCtrl+KeyS')], ['sun', 'shadow'])
     assert.deepEqual([...lookup.get('KeyR')], ['role'])
+})
+
+test('expands legacy generic modifiers to both side-specific variants', () => {
+    const lookup = buildComboLookup(new Map([['sun', 'Ctrl+Shift+KeyS']]))
+
+    assert.equal(lookup.size, 9)
+    for (const combo of ['Ctrl+Shift+KeyS', 'LCtrl+Shift+KeyS', 'RCtrl+Shift+KeyS', 'LCtrl+LShift+KeyS', 'RCtrl+RShift+KeyS']) {
+        assert.deepEqual([...lookup.get(combo)], ['sun'])
+    }
 })
 
 test('applies each module default binding only once', () => {

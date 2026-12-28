@@ -1,11 +1,4 @@
-import {
-    applyDefaultBindings,
-    buildComboLookup,
-    comboFromKeyEvent,
-    isModifierCode,
-    parseStoredBindings,
-    serializeBindings,
-} from './keybind-utils.js'
+import { applyDefaultBindings, buildComboLookup, comboFromKeyEvent, parseStoredBindings, serializeBindings } from './keybind-utils.js'
 
 const STORAGE_KEY = 'minecraft-render:keybinds'
 const SEEDED_DEFAULTS_KEY = 'minecraft-render:keybinds-defaults'
@@ -90,7 +83,7 @@ const setupKeybinds = modules => {
     document.addEventListener(
         'keydown',
         event => {
-            if (event.code && !isModifierCode(event.code)) heldKeys.add(event.code)
+            if (event.code) heldKeys.add(event.code)
             if (event.repeat || isEditableTarget(event.target)) return
             if (document.querySelector('dialog[open]')) return
 
