@@ -6,6 +6,7 @@ import setupDownload from './viewer/download.js'
 import setupFloor from './scene/floor.js'
 import { applyLightDirection } from './controls/light-direction.js'
 import setupRedstoneLamps from './scene/redstone-lamps.js'
+import setupShadows from './scene/shadows.js'
 import SolarPanel from './controls/solar-panel.js'
 import RenderScheduler from './viewer/render-scheduler.js'
 import setupRotation from './controls/rotation.js'
@@ -63,10 +64,12 @@ if (renderSkin3D) {
     drawSkin()
 }
 
-setupSun(renderSkin3D?.scene, sun)
+const sunLight = setupSun(renderSkin3D?.scene, sun)
 setupSky(renderSkin3D?.scene, sun)
-setupFloor(renderSkin3D?.scene, sun, requestRender)
+const floor = setupFloor(renderSkin3D?.scene, sun, requestRender)
 const applyRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun, requestRender)
+const setShadows = setupShadows(renderSkin3D?.renderer, renderSkin3D?.scene, sunLight, floor)
+requestRender()
 const setTime = setupTime(sun)
 sun.subscribe(requestRender)
 const redstoneLamps = new RedstoneLampState()
@@ -97,6 +100,10 @@ const setSkinAvailable = setupClickGui(
             setRotation,
         }),
     enabled => renderScheduler?.setEnabled(enabled),
+    enabled => {
+        setShadows(enabled)
+        requestRender()
+    },
 )
 
 const applySkin = async source => {

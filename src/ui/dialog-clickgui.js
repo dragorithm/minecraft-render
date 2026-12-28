@@ -8,6 +8,7 @@ const roleWrap = roleButton.closest('.clickgui-module-wrap')
 const redstoneLampButton = document.getElementById('clickgui-redstone-lamp')
 const fpsReducerButton = document.getElementById('clickgui-fps-reducer')
 const solarPanelButton = document.getElementById('clickgui-solar-panel')
+const shadowButton = document.getElementById('clickgui-shadow')
 const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
 
 /**
@@ -19,9 +20,10 @@ const lightDirectionButtons = document.querySelectorAll('[data-light-direction]'
  * @param {(visible: boolean) => void} setRoleVisible Toggle the character visibility.
  * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
  * @param {(enabled: boolean) => void} setFpsReducer Toggle on-demand rendering.
+ * @param {(enabled: boolean) => void} setShadows Toggle cast shadows.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer) => {
+const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer, setShadows) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     sun.subscribe(state => {
@@ -39,6 +41,7 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
 
     let roleVisible = true
     let fpsReducerEnabled = fpsReducerButton.getAttribute('aria-pressed') === 'true'
+    let shadowsEnabled = shadowButton.getAttribute('aria-pressed') === 'true'
     let roleHovered = false
     let roleFocused = false
     let warningPinned = false
@@ -66,6 +69,12 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
         fpsReducerEnabled = !fpsReducerEnabled
         fpsReducerButton.setAttribute('aria-pressed', String(fpsReducerEnabled))
         setFpsReducer(fpsReducerEnabled)
+    })
+
+    shadowButton.addEventListener('click', () => {
+        shadowsEnabled = !shadowsEnabled
+        shadowButton.setAttribute('aria-pressed', String(shadowsEnabled))
+        setShadows(shadowsEnabled)
     })
 
     roleWrap.addEventListener('mouseenter', () => {

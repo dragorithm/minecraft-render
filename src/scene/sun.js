@@ -15,7 +15,7 @@ const MAX_TWILIGHT_HEIGHT = 0.35
  * @param {import('../state/sun-state.js').default} sun Shared sun state.
  */
 const setupSun = (scene, sun) => {
-    if (!scene) return
+    if (!scene) return null
 
     const sunLight = new DirectionalLight(0xffffff, SUN_INTENSITY)
     scene.add(sunLight)
@@ -31,6 +31,8 @@ const setupSun = (scene, sun) => {
         sunLight.color.copy(SUN_DAY_COLOR).lerp(SUNSET_SUN_COLOR, horizon)
         sunLight.intensity = state.enabled ? SUN_INTENSITY * sunLightFactor(sunY) * (1 - SUNSET_SUN_DIM * horizon) : 0
     })
+
+    return sunLight
 }
 
 export default setupSun

@@ -37,7 +37,7 @@ const GRASS_BOUNCE_COLOR = new Color(
  * @param {() => void} onTextureLoad Schedule a render after the floor texture loads.
  */
 const setupFloor = (scene, sun, onTextureLoad = () => {}) => {
-    if (!scene) return
+    if (!scene) return null
 
     const texture = new TextureLoader().load(grassTop, onTextureLoad)
     texture.wrapS = RepeatWrapping
@@ -71,6 +71,8 @@ const setupFloor = (scene, sun, onTextureLoad = () => {}) => {
         skyLight.intensity = state.enabled ? Math.max(NIGHT_BOUNCE_INTENSITY, DAY_BOUNCE_INTENSITY * twilightBoost * skyGlow) : 0
         bounceLight.intensity = state.enabled ? SUN_INTENSITY * GRASS_BOUNCE_MAX * GRASS_BOUNCE_STRENGTH * daylight : 0
     })
+
+    return floor
 }
 
 export default setupFloor

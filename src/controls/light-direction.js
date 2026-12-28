@@ -1,4 +1,5 @@
 import { parseTimeToTick } from '../state/time-of-day.js'
+import TICKS_PER_DAY from '../state/time-cycle.js'
 
 /**
  * One-shot viewing preset for a lighting direction.
@@ -35,18 +36,37 @@ LightDirectionPreset.prototype.apply = function ({ setCameraAngles, setTime, set
     setRotation(this.rotationDegrees)
 }
 
+// The sun elevation adds a vertical light component, so the camera needs a
+// matching downward pitch offset to keep the cast shadow visible around the body.
+const shadowVisibilityPitchOffset = 22.5
+const shadowVisibilityYaw = 20
+const widerShadowVisibilityYaw = 30
+const topLightingPitch = 20
+const underLightingPitch = -20
+
+const frontLightingTick = parseTimeToTick('06:30')
+const backlightingTick = parseTimeToTick('17:30')
+
+const sunElevationDegrees = tick => {
+    const angle = (tick / TICKS_PER_DAY) * Math.PI * 2
+    return (Math.asin(Math.sin(angle)) * 180) / Math.PI
+}
+
+const frontLightingPitch = sunElevationDegrees(frontLightingTick) + shadowVisibilityPitchOffset
+const backlightingPitch = sunElevationDegrees(backlightingTick) + shadowVisibilityPitchOffset
+
 /**
  * Named lighting-direction presets.
  *
  * @type {Map<string, LightDirectionPreset>}
  */
 export const LIGHT_DIRECTIONS = new Map([
-    ['FrontLighting', new LightDirectionPreset(0, 0, parseTimeToTick('06:00'), 0)],
-    ['Front-SideLighting', new LightDirectionPreset(45, 0, parseTimeToTick('06:00'), 0)],
-    ['SideLighting', new LightDirectionPreset(90, 0, parseTimeToTick('06:00'), 45)],
-    ['Backlighting', new LightDirectionPreset(180, 5, parseTimeToTick('06:30'), 180)],
-    ['TopLighting', new LightDirectionPreset(0, 20, parseTimeToTick('12:00'), 0)],
-    ['UnderLighting', new LightDirectionPreset(0, -20, parseTimeToTick('00:00'), 0)],
+    ['FrontLighting', new LightDirectionPreset(shadowVisibilityYaw, frontLightingPitch, frontLightingTick, 0)],
+    ['Front-SideLighting', new LightDirectionPreset(0, 0, parseTimeToTick('09:00'), 45)],
+    ['SideLighting', new LightDirectionPreset(shadowVisibilityYaw, frontLightingPitch, frontLightingTick, 90)],
+    ['Backlighting', new LightDirectionPreset(widerShadowVisibilityYaw, backlightingPitch, backlightingTick, 0)],
+    ['TopLighting', new LightDirectionPreset(0, topLightingPitch, parseTimeToTick('12:00'), 0)],
+    ['UnderLighting', new LightDirectionPreset(0, underLightingPitch, parseTimeToTick('00:00'), 0)],
 ])
 
 /**
