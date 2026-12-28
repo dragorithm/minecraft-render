@@ -6,6 +6,7 @@ const roleWarning = document.getElementById('clickgui-role-warning')
 const roleTooltip = document.getElementById('clickgui-role-tooltip')
 const roleWrap = roleButton.closest('.clickgui-module-wrap')
 const redstoneLampButton = document.getElementById('clickgui-redstone-lamp')
+const fpsReducerButton = document.getElementById('clickgui-fps-reducer')
 const lightDirectionButtons = document.querySelectorAll('[data-light-direction]')
 
 /**
@@ -15,9 +16,10 @@ const lightDirectionButtons = document.querySelectorAll('[data-light-direction]'
  * @param {(visible: boolean) => void} setRoleVisible Toggle the character visibility.
  * @param {(name: string) => void} applyLightDirection Apply a one-shot lighting-direction preset.
  * @param {(lit: boolean) => void} setRedstoneLamps Toggle the redstone lamps.
+ * @param {(enabled: boolean) => void} setFpsReducer Toggle on-demand rendering.
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
-const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamps) => {
+const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamps, setFpsReducer) => {
     openButton.addEventListener('click', () => dialog.showModal())
 
     sun.subscribe(state => {
@@ -27,6 +29,7 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamp
 
     let roleVisible = true
     let redstoneLampsLit = false
+    let fpsReducerEnabled = fpsReducerButton.getAttribute('aria-pressed') === 'true'
     let roleHovered = false
     let roleFocused = false
     let warningPinned = false
@@ -45,6 +48,12 @@ const setupClickGui = (sun, setRoleVisible, applyLightDirection, setRedstoneLamp
         redstoneLampsLit = !redstoneLampsLit
         redstoneLampButton.setAttribute('aria-pressed', String(redstoneLampsLit))
         setRedstoneLamps(redstoneLampsLit)
+    })
+
+    fpsReducerButton.addEventListener('click', () => {
+        fpsReducerEnabled = !fpsReducerEnabled
+        fpsReducerButton.setAttribute('aria-pressed', String(fpsReducerEnabled))
+        setFpsReducer(fpsReducerEnabled)
     })
 
     roleWrap.addEventListener('mouseenter', () => {

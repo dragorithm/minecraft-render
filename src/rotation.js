@@ -10,14 +10,16 @@ const rotationLabel = document.getElementById('rotation-label')
  * Connect the rotation slider to the character's yaw.
  *
  * @param {import('skinview3d').SkinViewer | null} viewer Viewer instance, or null in 2D fallback mode.
+ * @param {() => void} requestRender Schedule a render after the rotation changes.
  * @returns {(degrees: number) => void} Function that sets the character rotation in degrees.
  */
-const setupRotation = viewer => {
+const setupRotation = (viewer, requestRender = () => {}) => {
     const updateRotation = degrees => {
         rotationSlider.value = String(degrees)
         rotationLabel.textContent = `${degrees}°`
         rotationSliderRoot.style.setProperty('--slider-progress', degrees / 360)
         if (viewer) viewer.playerWrapper.rotation.y = DEFAULT_ROTATION + (degrees * Math.PI) / 180
+        requestRender()
     }
 
     const getDegreesFromPointer = event => {

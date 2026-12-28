@@ -34,11 +34,12 @@ const GRASS_BOUNCE_COLOR = new Color(
  *
  * @param {import('three').Scene | null} scene Scene to add the floor to. Pass null in 2D fallback mode.
  * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {() => void} onTextureLoad Schedule a render after the floor texture loads.
  */
-const setupFloor = (scene, sun) => {
+const setupFloor = (scene, sun, onTextureLoad = () => {}) => {
     if (!scene) return
 
-    const texture = new TextureLoader().load(grassTop)
+    const texture = new TextureLoader().load(grassTop, onTextureLoad)
     texture.wrapS = RepeatWrapping
     texture.wrapT = RepeatWrapping
     texture.repeat.set(FLOOR_SIZE / BLOCK_SIZE, FLOOR_SIZE / BLOCK_SIZE)

@@ -6,6 +6,7 @@ import setupDownload from './download.js'
 import setupFloor from './floor.js'
 import { applyLightDirection } from './light-direction.js'
 import setupRedstoneLamps from './redstone-lamps.js'
+import RenderScheduler from './render-scheduler.js'
 import setupRotation from './rotation.js'
 import drawSkin, { setSkinSource } from './skin.js'
 import setupSkinDialog from './dialog-skin.js'
@@ -35,6 +36,9 @@ const renderSkin3D = canCreateWebGLContext()
       })
     : null
 
+const renderScheduler = renderSkin3D ? new RenderScheduler(renderSkin3D) : null
+const requestRender = () => renderScheduler?.requestRender()
+
 const angleControls = renderSkin3D ? setupAngles(renderSkin3D) : null
 const updateAngles = angleControls?.updateAngles
 
@@ -59,17 +63,19 @@ if (renderSkin3D) {
 
 setupSun(renderSkin3D?.scene, sun)
 setupSky(renderSkin3D?.scene, sun)
-setupFloor(renderSkin3D?.scene, sun)
-const setRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun)
+setupFloor(renderSkin3D?.scene, sun, requestRender)
+const setRedstoneLamps = setupRedstoneLamps(renderSkin3D?.scene, sun, requestRender)
 const setTime = setupTime(sun)
+sun.subscribe(requestRender)
 setupDownload()
-const setRotation = setupRotation(renderSkin3D)
+const setRotation = setupRotation(renderSkin3D, requestRender)
 
 const setSkinAvailable = setupClickGui(
     sun,
     visible => {
         if (renderSkin3D) {
             renderSkin3D.playerWrapper.visible = visible
+            requestRender()
         } else {
             canvas.style.visibility = visible ? '' : 'hidden'
         }
@@ -81,7 +87,11 @@ const setSkinAvailable = setupClickGui(
             setRotation,
             setUnderLight: enabled => sun.setUnderLight(enabled),
         }),
-    setRedstoneLamps,
+    lit => {
+        setRedstoneLamps(lit)
+        requestRender()
+    },
+    enabled => renderScheduler?.setEnabled(enabled),
 )
 
 const applySkin = async source => {
@@ -92,6 +102,7 @@ const applySkin = async source => {
         await drawSkin()
     }
     setSkinAvailable(true)
+    requestRender()
 }
 
 setupSkinDialog(applySkin)
@@ -101,6 +112,7 @@ window.addEventListener('resize', () => {
     if (renderSkin3D) {
         renderSkin3D.width = window.innerWidth
         renderSkin3D.height = window.innerHeight
+        requestRender()
     } else {
         drawSkin()
     }
@@ -110,6 +122,7 @@ resetButton.addEventListener('click', () => {
     setRotation(0)
     if (renderSkin3D) {
         resetCamera()
+        requestRender()
     } else drawSkin()
 })
 

@@ -17,13 +17,14 @@ const LAMP_DAY_SCALE = 0.3
  *
  * @param {import('three').Scene | null} scene Scene to add the lamps to. Pass null in 2D fallback mode.
  * @param {import('./sun-state.js').default} sun Shared sun state.
+ * @param {() => void} onTextureLoad Schedule a render after a lamp texture loads.
  * @returns {(lit: boolean) => void} Function that toggles the lamp textures and lights.
  */
-const setupRedstoneLamps = (scene, sun) => {
+const setupRedstoneLamps = (scene, sun, onTextureLoad = () => {}) => {
     if (!scene) return () => {}
 
-    const offTexture = new TextureLoader().load(redstoneLamp)
-    const onTexture = new TextureLoader().load(redstoneLampOn)
+    const offTexture = new TextureLoader().load(redstoneLamp, onTextureLoad)
+    const onTexture = new TextureLoader().load(redstoneLampOn, onTextureLoad)
     offTexture.magFilter = NearestFilter
     offTexture.minFilter = NearestFilter
     onTexture.magFilter = NearestFilter
