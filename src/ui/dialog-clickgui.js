@@ -27,7 +27,11 @@ const moduleButtons = document.querySelectorAll('.clickgui-module[data-module-id
  * @returns {(available: boolean) => void} Update the Role warning when skin availability changes.
  */
 const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirection, setFpsReducer, setShadows, setOverlayVisible) => {
-    openButton.addEventListener('click', () => dialog.showModal())
+    const openClickGui = () => {
+        if (!dialog.open) dialog.showModal()
+    }
+
+    openButton.addEventListener('click', openClickGui)
 
     const modules = createClickGuiModules({
         sun,
@@ -38,6 +42,7 @@ const setupClickGui = (sun, lamps, solarPanel, setRoleVisible, applyLightDirecti
         setFpsReducer,
         setShadows,
         setOverlayVisible,
+        openClickGui,
         roleVisible: roleButton.getAttribute('aria-pressed') === 'true',
         fpsReducerEnabled: fpsReducerButton.getAttribute('aria-pressed') === 'true',
         shadowsEnabled: shadowButton.getAttribute('aria-pressed') === 'true',

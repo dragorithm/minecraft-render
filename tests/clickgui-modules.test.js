@@ -9,7 +9,7 @@ const createModules = overrides => {
     const sun = new SunState()
     const lamps = new RedstoneLampState()
     const solarPanel = new SolarPanel(sun, lamps, false)
-    const calls = { role: [], fps: [], shadows: [], light: [], overlay: [] }
+    const calls = { role: [], fps: [], shadows: [], light: [], overlay: [], clickgui: [] }
 
     const modules = createClickGuiModules({
         sun,
@@ -19,6 +19,7 @@ const createModules = overrides => {
         setFpsReducer: enabled => calls.fps.push(enabled),
         setShadows: enabled => calls.shadows.push(enabled),
         setOverlayVisible: visible => calls.overlay.push(visible),
+        openClickGui: () => calls.clickgui.push(true),
         applyLightDirection: name => calls.light.push(name),
         roleVisible: true,
         fpsReducerEnabled: true,
@@ -78,4 +79,14 @@ test('toggles the main-screen overlay state', () => {
     assert.deepEqual(calls.overlay, [false])
     assert.equal(modules.get('overlay').getEnabled(), false)
     assert.equal(modules.get('overlay').defaultBinding, 'KeyH')
+})
+
+test('opens the ClickGUI through the Control action with Right Shift as its default', () => {
+    const { modules, calls } = createModules()
+
+    modules.trigger(modules.get('clickgui'))
+
+    assert.deepEqual(calls.clickgui, [true])
+    assert.equal(modules.get('clickgui').type, 'action')
+    assert.equal(modules.get('clickgui').defaultBinding, 'RShift')
 })

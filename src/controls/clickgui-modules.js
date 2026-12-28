@@ -21,6 +21,7 @@ const LIGHT_DIRECTION_DESCRIPTIONS = new Map([
  * @param {(enabled: boolean) => void} options.setFpsReducer Toggle on-demand rendering.
  * @param {(enabled: boolean) => void} options.setShadows Toggle cast shadows.
  * @param {(visible: boolean) => void} options.setOverlayVisible Toggle the main-screen overlays.
+ * @param {() => void} options.openClickGui Open the ClickGUI dialog.
  * @param {boolean} options.roleVisible Initial character visibility.
  * @param {boolean} options.fpsReducerEnabled Initial on-demand rendering state.
  * @param {boolean} options.shadowsEnabled Initial cast shadow state.
@@ -36,6 +37,7 @@ const createClickGuiModules = ({
     setFpsReducer,
     setShadows,
     setOverlayVisible,
+    openClickGui,
     roleVisible,
     fpsReducerEnabled,
     shadowsEnabled,
@@ -85,6 +87,17 @@ const createClickGuiModules = ({
         },
         'KeyH',
     )
+
+    const clickGuiModule = {
+        id: 'clickgui',
+        name: 'ClickGUI',
+        description: 'Opens the ClickGUI.',
+        type: 'action',
+        apply: openClickGui,
+        defaultBinding: 'RShift',
+    }
+    modules.push(clickGuiModule)
+    byId.set(clickGuiModule.id, clickGuiModule)
 
     addToggle(
         'sun',
