@@ -95,7 +95,6 @@ const setSkinAvailable = setupClickGui(
             setCameraAngles: angleControls?.setCameraAngles,
             setTime,
             setRotation,
-            setUnderLight: enabled => sun.setUnderLight(enabled),
         }),
     enabled => renderScheduler?.setEnabled(enabled),
 )

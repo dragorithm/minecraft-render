@@ -30,8 +30,6 @@ export default function SunState() {
     this.enabled = true
     /** @type {number} */
     this.tick = 0
-    /** @type {boolean} */
-    this.underLight = false
     /** @type {Set<(state: SunState) => void>} */
     this.effects = new Set()
 }
@@ -66,19 +64,6 @@ SunState.prototype.setEnabled = function (enabled) {
 SunState.prototype.setTick = function (tick) {
     if (tick === this.tick) return
     this.tick = tick
-    this.underLight = false
-    this.notify()
-}
-
-/**
- * Enable or disable the under lighting used by the lighting-direction presets.
- *
- * @this {SunState}
- * @param {boolean} underLight New under-light state.
- */
-SunState.prototype.setUnderLight = function (underLight) {
-    if (underLight === this.underLight) return
-    this.underLight = underLight
     this.notify()
 }
 
