@@ -13,7 +13,12 @@ import {
 test('builds canonical combinations from keyboard events', () => {
     assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+Shift+KeyK')
     assert.equal(comboFromKeyEvent({ code: 'KeyK', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }), 'KeyK')
-    assert.equal(comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), null)
+    assert.equal(comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }), 'Ctrl')
+    assert.equal(comboFromKeyEvent({ code: 'ShiftLeft', ctrlKey: true, altKey: false, shiftKey: true, metaKey: false }), 'Ctrl+Shift')
+    assert.equal(
+        comboFromKeyEvent({ code: 'ControlLeft', ctrlKey: true, altKey: false, shiftKey: false, metaKey: false }, ['ControlLeft']),
+        'Ctrl',
+    )
     assert.equal(comboFromKeyEvent({ code: 'KeyZ', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyX']), 'KeyX+KeyZ')
     assert.equal(comboFromKeyEvent({ code: 'KeyX', ctrlKey: false, altKey: false, shiftKey: false, metaKey: false }, ['KeyZ']), 'KeyX+KeyZ')
 })
@@ -28,6 +33,10 @@ test('validates and formats combinations', () => {
     assert.equal(formatCombo('Ctrl+ArrowUp'), 'Ctrl+Up')
     assert.equal(formatCombo('KeyX+KeyZ'), 'X+Z')
     assert.equal(formatCombo('Ctrl+KeyX+KeyZ'), 'Ctrl+X+Z')
+    assert.equal(isValidCombo('Ctrl'), true)
+    assert.equal(isValidCombo('Ctrl+Shift'), true)
+    assert.equal(formatCombo('Ctrl'), 'Ctrl')
+    assert.equal(formatCombo('Ctrl+Shift'), 'Ctrl+Shift')
     assert.equal(isValidCombo('KeyZ+KeyX'), false)
     assert.equal(isValidCombo('KeyX+KeyX'), false)
 })

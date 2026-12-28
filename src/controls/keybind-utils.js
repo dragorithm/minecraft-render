@@ -38,10 +38,10 @@ export const isModifierCode = code => MODIFIER_CODES.has(code)
  * @returns {string | null} Canonical combination, or null for a modifier-only event.
  */
 export const comboFromKeyEvent = (event, heldCodes = []) => {
-    if (!event.code || isModifierCode(event.code)) return null
+    if (!event.code) return null
 
-    const keys = new Set(heldCodes)
-    keys.add(event.code)
+    const keys = new Set([...heldCodes].filter(code => !isModifierCode(code)))
+    if (!isModifierCode(event.code)) keys.add(event.code)
     const sortedKeys = [...keys].sort()
 
     const parts = []
@@ -50,7 +50,7 @@ export const comboFromKeyEvent = (event, heldCodes = []) => {
     if (event.shiftKey) parts.push('Shift')
     if (event.metaKey) parts.push('Meta')
     parts.push(...sortedKeys)
-    return parts.join('+')
+    return parts.length === 0 ? null : parts.join('+')
 }
 
 /**
@@ -72,7 +72,6 @@ export const isValidCombo = combo => {
     }
 
     const keys = tokens.slice(index)
-    if (keys.length === 0) return false
     if (keys.some(key => MODIFIERS.includes(key) || isModifierCode(key))) return false
     if (new Set(keys).size !== keys.length) return false
     return [...keys].sort().every((key, keyIndex) => key === keys[keyIndex])

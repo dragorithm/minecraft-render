@@ -1,4 +1,4 @@
-import { comboFromKeyEvent, formatCombo, isModifierCode, isValidCombo } from '../controls/keybind-utils.js'
+import { comboFromKeyEvent, formatCombo, isValidCombo } from '../controls/keybind-utils.js'
 
 const dialog = document.getElementById('dialog-clickgui-module')
 const clickGui = document.getElementById('dialog-clickgui')
@@ -126,7 +126,7 @@ const setupClickGuiModuleDialog = (modules, keybinds) => {
             cancelRecording()
             return
         }
-        if (event.repeat || isModifierCode(event.code)) return
+        if (event.repeat) return
 
         if (!chordOpen) chordKeys.clear()
         chordKeys.add(event.code)
@@ -140,7 +140,7 @@ const setupClickGuiModuleDialog = (modules, keybinds) => {
     })
 
     keybindInput.addEventListener('keyup', event => {
-        if (!recording || isModifierCode(event.code)) return
+        if (!recording) return
         chordKeys.delete(event.code)
         if (chordKeys.size === 0) chordOpen = false
     })
