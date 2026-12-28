@@ -17,6 +17,7 @@ import setupSun from './scene/sun.js'
 import RedstoneLampState from './state/redstone-lamp-state.js'
 import SunState from './state/sun-state.js'
 import setupTime from './controls/time.js'
+import setupZoom from './controls/zoom.js'
 
 const sun = new SunState()
 const canvas = document.getElementById('skin-viewer')
@@ -80,6 +81,7 @@ redstoneLamps.subscribe(state => {
 const solarPanel = new SolarPanel(sun, redstoneLamps)
 setupDownload()
 const setRotation = setupRotation(renderSkin3D, requestRender)
+const zoomControls = setupZoom(renderSkin3D, requestRender)
 
 const setSkinAvailable = setupClickGui(
     sun,
@@ -134,6 +136,7 @@ resetButton.addEventListener('click', () => {
     setRotation(0)
     if (renderSkin3D) {
         resetCamera()
+        zoomControls.reset()
         requestRender()
     } else drawSkin()
 })
