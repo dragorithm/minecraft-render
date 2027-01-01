@@ -1,11 +1,11 @@
 import openEditor from '../ui/dialog-editor.js'
-import { clippingPlanesFor, effectiveZoom, formatZoom, projectionZoomFor } from './zoom-math.js'
+import { clippingPlanesFor, distanceForZoom, formatZoom, zoomForDistance } from './zoom-math.js'
 
 const zoomValue = document.getElementById('zoom')
 const DEFAULT_ZOOM = 1
 
 /**
- * Connect the zoom readout to the camera's zoom and distance.
+ * Connect the zoom readout to the camera's distance from the orbit target.
  *
  * @param {import('skinview3d').SkinViewer | null} viewer Viewer instance, or null in 2D fallback mode.
  * @param {() => void} requestRender Schedule a render after the zoom changes.
@@ -20,9 +20,11 @@ const setupZoom = (viewer, requestRender = () => {}) => {
     const { camera, controls } = viewer
     controls.minDistance = 0
     controls.maxDistance = Infinity
+    camera.zoom = DEFAULT_ZOOM
+    camera.updateProjectionMatrix()
     const getDistance = () => camera.position.distanceTo(controls.target)
     const baseDistance = getDistance()
-    const getZoom = () => effectiveZoom(camera.zoom, baseDistance, getDistance())
+    const getZoom = () => zoomForDistance(baseDistance, getDistance())
 
     const sync = () => {
         const distance = getDistance()
@@ -35,11 +37,20 @@ const setupZoom = (viewer, requestRender = () => {}) => {
         zoomValue.textContent = formatZoom(getZoom())
     }
 
-    const setZoom = zoom => {
-        camera.zoom = projectionZoomFor(zoom, baseDistance, getDistance())
-        camera.updateProjectionMatrix()
+    const setDistance = distance => {
+        const direction = camera.position.clone().sub(controls.target)
+        const length = direction.length()
+        if (length === 0) direction.set(0, 0, 1)
+        else direction.divideScalar(length)
+
+        camera.position.copy(controls.target).addScaledVector(direction, distance)
+        controls.update()
         sync()
         requestRender()
+    }
+
+    const setZoom = zoom => {
+        setDistance(distanceForZoom(zoom, baseDistance))
     }
 
     controls.addEventListener('change', sync)
@@ -63,8 +74,7 @@ const setupZoom = (viewer, requestRender = () => {}) => {
     const reset = () => {
         camera.zoom = DEFAULT_ZOOM
         camera.updateProjectionMatrix()
-        sync()
-        requestRender()
+        setDistance(baseDistance)
     }
 
     sync()

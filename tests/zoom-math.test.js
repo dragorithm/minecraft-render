@@ -1,20 +1,21 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { clippingPlanesFor, effectiveZoom, formatZoom, projectionZoomFor } from '../src/controls/zoom-math.js'
+import { clippingPlanesFor, distanceForZoom, formatZoom, zoomForDistance } from '../src/controls/zoom-math.js'
 
 test('defaults to a zoom of one', () => {
-    assert.equal(effectiveZoom(1, 63.4, 63.4), 1)
+    assert.equal(zoomForDistance(63.4, 63.4), 1)
 })
 
-test('wheel distance changes scale the effective zoom', () => {
-    assert.equal(effectiveZoom(1, 63.4, 126.8), 0.5)
-    assert.equal(effectiveZoom(1, 63.4, 31.7), 2)
+test('wheel distance changes zoom', () => {
+    assert.equal(zoomForDistance(63.4, 126.8), 0.5)
+    assert.equal(zoomForDistance(63.4, 31.7), 2)
 })
 
-test('computes the projection zoom for a target zoom', () => {
-    assert.equal(projectionZoomFor(0.001, 63.4, 63.4), 0.001)
-    assert.equal(projectionZoomFor(0.5, 63.4, 126.8), 1)
-    assert.equal(effectiveZoom(projectionZoomFor(0.25, 63.4, 31.7), 63.4, 31.7), 0.25)
+test('computes the camera distance for a target zoom', () => {
+    assert.equal(distanceForZoom(0.001, 63.4), 63400)
+    assert.equal(distanceForZoom(0.5, 63.4), 126.8)
+    assert.equal(zoomForDistance(63.4, distanceForZoom(2, 63.4)), 2)
+    assert.equal(zoomForDistance(63.4, distanceForZoom(0.25, 63.4)), 0.25)
 })
 
 test('formats zoom values as compact floating-point numbers', () => {

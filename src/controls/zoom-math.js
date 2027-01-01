@@ -1,22 +1,20 @@
 /**
- * Compute the effective zoom multiplier from the camera's projection zoom and distance.
+ * Compute the zoom multiplier represented by a camera distance.
  *
- * @param {number} projectionZoom Camera projection zoom.
  * @param {number} baseDistance Default camera distance.
  * @param {number} distance Current camera distance.
- * @returns {number} Effective zoom relative to the default view.
+ * @returns {number} Zoom relative to the default view.
  */
-export const effectiveZoom = (projectionZoom, baseDistance, distance) => (projectionZoom * baseDistance) / distance
+export const zoomForDistance = (baseDistance, distance) => baseDistance / distance
 
 /**
- * Compute the projection zoom needed for a target effective zoom.
+ * Compute the camera distance needed for a target zoom.
  *
- * @param {number} targetZoom Desired effective zoom multiplier.
+ * @param {number} zoom Desired zoom multiplier.
  * @param {number} baseDistance Default camera distance.
- * @param {number} distance Current camera distance.
- * @returns {number} Camera projection zoom to apply.
+ * @returns {number} Camera distance to apply.
  */
-export const projectionZoomFor = (targetZoom, baseDistance, distance) => (targetZoom * distance) / baseDistance
+export const distanceForZoom = (zoom, baseDistance) => baseDistance / zoom
 
 /**
  * Compute camera clipping planes that keep the scene visible at any distance.
