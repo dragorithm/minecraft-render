@@ -218,17 +218,23 @@
         <dialog class="dialog dialog--clickgui-module" id="dialog-clickgui-module" aria-labelledby="clickgui-module-title">
             <div class="dialog__body">
                 <div class="clickgui-module-edit__row">
-                    <h2 class="clickgui-module-edit__title" id="clickgui-module-title"></h2>
+                    <h2 class="clickgui-module-edit__title" id="clickgui-module-title" data-module-settings="title"></h2>
                     <div class="clickgui-module-edit__control">
-                        <label class="clickgui-switch" id="clickgui-module-toggle-wrap">
+                        <label class="clickgui-switch" id="clickgui-module-toggle-wrap" data-module-settings="toggle-wrap">
                             <span>Off</span>
-                            <input class="clickgui-switch__input" id="clickgui-module-toggle" type="checkbox" role="switch" />
+                            <input
+                                class="clickgui-switch__input"
+                                id="clickgui-module-toggle"
+                                type="checkbox"
+                                role="switch"
+                                data-module-settings="toggle"
+                            />
                             <span>On</span>
                         </label>
-                        <button id="clickgui-module-apply" type="button" hidden>Apply</button>
+                        <button id="clickgui-module-apply" type="button" hidden data-module-settings="apply">Apply</button>
                     </div>
                 </div>
-                <p class="clickgui-module-edit__description" id="clickgui-module-description"></p>
+                <p class="clickgui-module-edit__description" id="clickgui-module-description" data-module-settings="description"></p>
                 <div class="clickgui-module-edit__keybind">
                     <label class="clickgui-module-edit__keybind-label" for="clickgui-module-keybind">KeyBind</label>
                     <input
@@ -237,13 +243,14 @@
                         type="text"
                         placeholder="Press keys"
                         readonly
+                        data-module-settings="keybind"
                     />
                     <div class="clickgui-module-edit__keybind-actions">
-                        <button id="clickgui-module-confirm" type="button">Confirm</button>
-                        <button id="clickgui-module-clear" type="button">Clear</button>
+                        <button id="clickgui-module-confirm" type="button" data-module-settings="confirm">Confirm</button>
+                        <button id="clickgui-module-clear" type="button" data-module-settings="clear">Clear</button>
                     </div>
                 </div>
-                <p class="dialog__error" id="clickgui-module-keybind-error" role="alert" hidden></p>
+                <p class="dialog__error" id="clickgui-module-keybind-error" role="alert" hidden data-module-settings="error"></p>
             </div>
         </dialog>
         <p id="status" role="status" hidden></p>

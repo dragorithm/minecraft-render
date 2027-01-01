@@ -1,4 +1,5 @@
 import { LIGHT_DIRECTIONS } from './light-direction.js'
+import createModuleRegistry from './module-registry.js'
 
 const LIGHT_DIRECTION_DESCRIPTIONS = new Map([
     ['FrontLighting', 'Places the key light in front of the character and aims the camera at the lit side.'],
@@ -26,7 +27,7 @@ const LIGHT_DIRECTION_DESCRIPTIONS = new Map([
  * @param {boolean} options.fpsReducerEnabled Initial on-demand rendering state.
  * @param {boolean} options.shadowsEnabled Initial cast shadow state.
  * @param {boolean} options.overlayVisible Initial overlay visibility state.
- * @returns {object} Module registry with lookup, trigger, and subscription helpers.
+ * @returns {import('./module-registry.js').ModuleRegistry} Module registry with lookup, trigger, and subscription helpers.
  */
 const createClickGuiModules = ({
     sun,
@@ -43,140 +44,108 @@ const createClickGuiModules = ({
     shadowsEnabled,
     overlayVisible,
 }) => {
-    const modules = []
-    const byId = new Map()
-    const listeners = new Set()
-
-    const notify = () => {
-        for (const listener of listeners) listener()
-    }
-
-    const addToggle = (id, name, description, getEnabled, setEnabled, defaultBinding) => {
-        const module = { id, name, description, type: 'toggle', getEnabled, setEnabled, defaultBinding }
-        modules.push(module)
-        byId.set(id, module)
-    }
-
-    addToggle(
-        'fps-reducer',
-        'FPSReducer',
-        'Renders only when the scene changes to reduce GPU and battery usage.',
-        () => fpsReducerEnabled,
-        enabled => {
-            fpsReducerEnabled = enabled
-            setFpsReducer(enabled)
-        },
-    )
-
-    addToggle(
-        'solar-panel',
-        'SolarPanel',
-        'Automatically turns the RedStoneLamp on when sunlight is dim.',
-        () => solarPanel.enabled,
-        enabled => solarPanel.setEnabled(enabled),
-    )
-
-    addToggle(
-        'overlay',
-        'Overlay',
-        'Shows or hides the controls and readouts on the main interface.',
-        () => overlayVisible,
-        enabled => {
-            overlayVisible = enabled
-            setOverlayVisible(enabled)
-        },
-        'KeyH',
-    )
-
-    const clickGuiModule = {
-        id: 'clickgui',
-        name: 'ClickGUI',
-        description: 'Opens the ClickGUI.',
-        type: 'action',
-        apply: openClickGui,
-        defaultBinding: 'RShift',
-    }
-    modules.push(clickGuiModule)
-    byId.set(clickGuiModule.id, clickGuiModule)
-
-    addToggle(
-        'sun',
-        'Sun',
-        'Toggles the sun light and its contribution to the scene.',
-        () => sun.enabled,
-        enabled => sun.setEnabled(enabled),
-    )
-
-    addToggle(
-        'shadow',
-        'Shadow',
-        'Toggles cast shadows from the character and scene objects.',
-        () => shadowsEnabled,
-        enabled => {
-            shadowsEnabled = enabled
-            setShadows(enabled)
-        },
-    )
-
-    addToggle(
-        'role',
-        'Role',
-        'Shows or hides the character model in the viewer.',
-        () => roleVisible,
-        enabled => {
-            roleVisible = enabled
-            setRoleVisible(enabled)
-        },
-    )
-
-    addToggle(
-        'redstone-lamp',
-        'RedStoneLamp',
-        'Turns the redstone lamp on or off; manually switching it turns SolarPanel off.',
-        () => lamps.lit,
-        enabled => {
-            solarPanel.setEnabled(false)
-            lamps.setLit(enabled)
-        },
-    )
-
-    for (const name of LIGHT_DIRECTIONS.keys()) {
-        const module = {
-            id: `light-direction:${name}`,
-            name,
-            description: LIGHT_DIRECTION_DESCRIPTIONS.get(name) ?? 'Applies a lighting-direction preset.',
-            type: 'action',
-            apply: () => applyLightDirection(name),
+    const registry = createModuleRegistry(register => {
+        const addToggle = (id, name, description, getEnabled, setEnabled, defaultBinding) => {
+            register({ id, name, description, type: 'toggle', getEnabled, setEnabled, defaultBinding })
         }
-        modules.push(module)
-        byId.set(module.id, module)
-    }
 
-    const get = id => byId.get(id)
+        addToggle(
+            'fps-reducer',
+            'FPSReducer',
+            'Renders only when the scene changes to reduce GPU and battery usage.',
+            () => fpsReducerEnabled,
+            enabled => {
+                fpsReducerEnabled = enabled
+                setFpsReducer(enabled)
+            },
+        )
 
-    const trigger = module => {
-        if (module.type === 'toggle') module.setEnabled(!module.getEnabled())
-        else module.apply()
-        notify()
-    }
+        addToggle(
+            'solar-panel',
+            'SolarPanel',
+            'Automatically turns the RedStoneLamp on when sunlight is dim.',
+            () => solarPanel.enabled,
+            enabled => solarPanel.setEnabled(enabled),
+        )
 
-    const setEnabled = (module, enabled) => {
-        if (module.type !== 'toggle') return
-        module.setEnabled(enabled)
-        notify()
-    }
+        addToggle(
+            'overlay',
+            'Overlay',
+            'Shows or hides the controls and readouts on the main interface.',
+            () => overlayVisible,
+            enabled => {
+                overlayVisible = enabled
+                setOverlayVisible(enabled)
+            },
+            'KeyH',
+        )
 
-    sun.subscribe(notify)
-    lamps.subscribe(notify)
-    solarPanel.subscribe(notify)
+        register({
+            id: 'clickgui',
+            name: 'ClickGUI',
+            description: 'Opens the ClickGUI.',
+            type: 'action',
+            apply: openClickGui,
+            defaultBinding: 'RShift',
+        })
 
-    const subscribe = listener => {
-        listeners.add(listener)
-        listener()
-        return () => listeners.delete(listener)
-    }
+        addToggle(
+            'sun',
+            'Sun',
+            'Toggles the sun light and its contribution to the scene.',
+            () => sun.enabled,
+            enabled => sun.setEnabled(enabled),
+        )
 
-    return { modules, get, trigger, setEnabled, subscribe }
+        addToggle(
+            'shadow',
+            'Shadow',
+            'Toggles cast shadows from the character and scene objects.',
+            () => shadowsEnabled,
+            enabled => {
+                shadowsEnabled = enabled
+                setShadows(enabled)
+            },
+        )
+
+        addToggle(
+            'role',
+            'Role',
+            'Shows or hides the character model in the viewer.',
+            () => roleVisible,
+            enabled => {
+                roleVisible = enabled
+                setRoleVisible(enabled)
+            },
+        )
+
+        addToggle(
+            'redstone-lamp',
+            'RedStoneLamp',
+            'Turns the redstone lamp on or off; manually switching it turns SolarPanel off.',
+            () => lamps.lit,
+            enabled => {
+                solarPanel.setEnabled(false)
+                lamps.setLit(enabled)
+            },
+        )
+
+        for (const name of LIGHT_DIRECTIONS.keys()) {
+            register({
+                id: `light-direction:${name}`,
+                name,
+                description: LIGHT_DIRECTION_DESCRIPTIONS.get(name) ?? 'Applies a lighting-direction preset.',
+                type: 'action',
+                apply: () => applyLightDirection(name),
+            })
+        }
+    })
+
+    sun.subscribe(registry.notify)
+    lamps.subscribe(registry.notify)
+    solarPanel.subscribe(registry.notify)
+
+    return registry
 }
 
 export default createClickGuiModules

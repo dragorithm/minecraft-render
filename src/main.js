@@ -1,6 +1,9 @@
 import * as skinview3d from 'skinview3d'
+import createClickGuiModules from './controls/clickgui-modules.js'
+import setupKeybinds from './controls/keybinds.js'
 import setupAbout from './ui/dialog-about.js'
 import setupClickGui from './ui/dialog-clickgui.js'
+import setupModuleSettings from './ui/dialog-module-settings.js'
 import setupAngles from './controls/angles.js'
 import setupDownload from './viewer/download.js'
 import setupFloor from './scene/floor.js'
@@ -83,11 +86,17 @@ setupDownload()
 const setRotation = setupRotation(renderSkin3D, requestRender)
 const zoomControls = setupZoom(renderSkin3D, requestRender)
 
-const setSkinAvailable = setupClickGui(
+const clickGuiDialog = document.getElementById('dialog-clickgui')
+const isClickGuiPressed = id => document.getElementById(id)?.getAttribute('aria-pressed') === 'true'
+const openClickGui = () => {
+    if (!clickGuiDialog.open) clickGuiDialog.showModal()
+}
+
+const clickGuiModules = createClickGuiModules({
     sun,
-    redstoneLamps,
+    lamps: redstoneLamps,
     solarPanel,
-    visible => {
+    setRoleVisible: visible => {
         if (renderSkin3D) {
             renderSkin3D.playerWrapper.visible = visible
             requestRender()
@@ -95,19 +104,33 @@ const setSkinAvailable = setupClickGui(
             canvas.style.visibility = visible ? '' : 'hidden'
         }
     },
-    name =>
+    applyLightDirection: name =>
         applyLightDirection(name, {
             setCameraAngles: angleControls?.setCameraAngles,
             setTime,
             setRotation,
         }),
-    enabled => renderScheduler?.setEnabled(enabled),
-    enabled => {
+    setFpsReducer: enabled => renderScheduler?.setEnabled(enabled),
+    setShadows: enabled => {
         setShadows(enabled)
         requestRender()
     },
-    visible => document.body.classList.toggle('overlay-hidden', !visible),
-)
+    setOverlayVisible: visible => document.body.classList.toggle('overlay-hidden', !visible),
+    openClickGui,
+    roleVisible: isClickGuiPressed('clickgui-role'),
+    fpsReducerEnabled: isClickGuiPressed('clickgui-fps-reducer'),
+    shadowsEnabled: isClickGuiPressed('clickgui-shadow'),
+    overlayVisible: isClickGuiPressed('clickgui-overlay'),
+})
+
+const clickGuiKeybinds = setupKeybinds(clickGuiModules)
+const setSkinAvailable = setupClickGui(clickGuiModules)
+setupModuleSettings({
+    dialog: document.getElementById('dialog-clickgui-module'),
+    roots: [clickGuiDialog],
+    modules: clickGuiModules,
+    keybinds: clickGuiKeybinds,
+})
 
 const applySkin = async source => {
     if (renderSkin3D) {

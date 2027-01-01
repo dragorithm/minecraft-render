@@ -8,7 +8,7 @@ const isEditableTarget = target => target instanceof Element && target.closest('
 /**
  * Load confirmed keybinds, match them globally, and trigger every bound module.
  *
- * @param {ReturnType<import('./clickgui-modules.js').default>} modules ClickGUI module registry.
+ * @param {import('./module-registry.js').ModuleRegistry} modules Module registry.
  * @returns {{ getBinding: (id: string) => string | null, bind: (id: string, combo: string) => void, clearBinding: (id: string) => boolean }} Keybind accessors.
  */
 const setupKeybinds = modules => {
