@@ -25,6 +25,13 @@ button:hover {
     background: var(--ui-color-hover);
 }
 
+/* Keep overlay buttons unfilled on hover and highlight their border and text. */
+.overlay-button:hover {
+    color: #22c55e;
+    background: transparent;
+    border-color: #22c55e;
+}
+
 /* Highlight buttons in yellow while pressed or toggled on. */
 button:active,
 button[aria-pressed='true'] {
