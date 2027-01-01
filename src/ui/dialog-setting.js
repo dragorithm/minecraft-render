@@ -28,7 +28,7 @@ const getField = (dialog, name) => {
  * @param {string} [options.itemSelector] Selector for module items inside roots.
  * @returns {{ open: (target: string | import('../controls/module-registry.js').ModuleDescriptor) => void, dispose: () => void }} Dialog controls.
  */
-const setupModuleSettings = ({ dialog, roots = [], modules, keybinds, itemSelector = '[data-module-id]' }) => {
+const setupSettingDialog = ({ dialog, roots = [], modules, keybinds, itemSelector = '[data-module-id]' }) => {
     if (
         !dialog ||
         typeof dialog.querySelector !== 'function' ||
@@ -263,4 +263,4 @@ const setupModuleSettings = ({ dialog, roots = [], modules, keybinds, itemSelect
     return { open, dispose }
 }
 
-export default setupModuleSettings
+export default setupSettingDialog

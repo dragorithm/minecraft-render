@@ -3,7 +3,7 @@ import createClickGuiModules from './controls/clickgui-modules.js'
 import setupKeybinds from './controls/keybinds.js'
 import setupAbout from './ui/dialog-about.js'
 import setupClickGui from './ui/dialog-clickgui.js'
-import setupModuleSettings from './ui/dialog-module-settings.js'
+import setupSettingDialog from './ui/dialog-setting.js'
 import setupAngles from './controls/angles.js'
 import setupDownload from './viewer/download.js'
 import setupFloor from './scene/floor.js'
@@ -125,8 +125,8 @@ const clickGuiModules = createClickGuiModules({
 
 const clickGuiKeybinds = setupKeybinds(clickGuiModules)
 const setSkinAvailable = setupClickGui(clickGuiModules)
-setupModuleSettings({
-    dialog: document.getElementById('dialog-clickgui-module'),
+setupSettingDialog({
+    dialog: document.getElementById('dialog-setting'),
     roots: [clickGuiDialog],
     modules: clickGuiModules,
     keybinds: clickGuiKeybinds,
