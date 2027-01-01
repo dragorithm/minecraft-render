@@ -8,8 +8,8 @@
     </head>
     <body>
         <div id="angles">
-            yaw: <span id="yaw" class="angle-value">0.0</span>, pitch: <span id="pitch" class="angle-value">0.0</span>, zoom:
-            <span id="zoom" class="angle-value">1</span>
+            yaw: <span id="yaw" class="overlay-editable">0.0</span>, pitch: <span id="pitch" class="overlay-editable">0.0</span>, zoom:
+            <span id="zoom" class="overlay-editable">1</span>
         </div>
         <div id="top-actions">
             <button class="overlay-button" id="download" type="button">Download</button>
@@ -31,7 +31,7 @@
                     <div id="time-thumb" class="slider-thumb"></div>
                     <input id="time" type="range" min="0" max="24000" step="100" value="0" />
                 </div>
-                <output id="time-label">06:00</output>
+                <output class="overlay-editable" id="time-label">06:00</output>
             </label>
         </div>
         <label id="rotation-control">
@@ -41,7 +41,7 @@
                 <div id="rotation-thumb" class="slider-thumb"></div>
                 <input id="rotation" type="range" min="0" max="360" step="1" value="0" />
             </div>
-            <output id="rotation-label">0°</output>
+            <output class="overlay-editable" id="rotation-label">0°</output>
         </label>
         <dialog class="dialog dialog--skin" id="dialog-skin">
             <div class="dialog__body">

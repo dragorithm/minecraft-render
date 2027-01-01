@@ -1,13 +1,11 @@
-/* Make the angle numbers clickable while the surrounding label stays passive. */
-.angle-value {
+/* Make editable overlay values clickable and highlight their text on hover. */
+.overlay-editable {
     pointer-events: auto;
     cursor: pointer;
 }
 
-/* Show that the editable readouts can be clicked. */
-#time-label,
-#rotation-label {
-    cursor: pointer;
+.overlay-editable:hover {
+    color: #22c55e;
 }
 
 /* Style buttons with a transparent background and white outline. */
